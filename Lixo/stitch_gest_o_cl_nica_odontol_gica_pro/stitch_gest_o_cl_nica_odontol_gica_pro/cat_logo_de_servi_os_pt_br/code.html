@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Catálogo de Serviços | Clinical Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#864a00",
+                      "inverse-primary": "#94ccff",
+                      "surface-dim": "#d7dae0",
+                      "surface-container": "#ebeef4",
+                      "inverse-on-surface": "#eef1f6",
+                      "surface-variant": "#e0e2e8",
+                      "surface-container-highest": "#e0e2e8",
+                      "on-surface": "#181c20",
+                      "surface-bright": "#f7f9ff",
+                      "on-background": "#181c20",
+                      "on-primary-container": "#f3f7ff",
+                      "primary-fixed-dim": "#94ccff",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#6c3a00",
+                      "on-tertiary-fixed": "#2e1600",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#ffdcc0",
+                      "primary-container": "#0077b6",
+                      "on-primary-fixed-variant": "#004b74",
+                      "on-secondary-fixed-variant": "#004f59",
+                      "inverse-surface": "#2d3135",
+                      "tertiary-container": "#a95f00",
+                      "secondary-fixed-dim": "#83d3e1",
+                      "surface-tint": "#006399",
+                      "on-primary-fixed": "#001d32",
+                      "outline": "#707881",
+                      "on-secondary-fixed": "#001f24",
+                      "surface": "#f7f9ff",
+                      "tertiary-fixed-dim": "#ffb877",
+                      "surface-container-high": "#e6e8ee",
+                      "surface-container-low": "#f1f4f9",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#9feffe",
+                      "primary": "#005d90",
+                      "on-secondary-container": "#016d7a",
+                      "on-error": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "background": "#f7f9ff",
+                      "secondary": "#006875",
+                      "secondary-container": "#9cecfb",
+                      "outline-variant": "#bfc7d1",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#cde5ff",
+                      "on-tertiary-container": "#fff6f1",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#404850"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar Execution -->
+<header class="w-full top-0 sticky z-40 bg-[#f1f4f9] dark:bg-slate-900 bg-gradient-to-b from-[#f1f4f9] to-transparent">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Logotipo da Clínica" class="w-full h-full object-cover" data-alt="Modern minimalist dental clinic logo with abstract tooth shape in blue tones on clean white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7YB6OgRsZEPaGgsrjVuo7iHbJThFcbYed3IccejTyXuwMVGEZ2SR_vkFFg9p1p5bEiaqbmsCotUss-VMRYDekmRyr-2AaDu-2_cgNdqimpzCxhv3TfiQqfNBTfOoMtqLCimLfWYiYUdJGCIFiwIaNArN9RJP_7tqI4UMPzs_iy10UANjSI5UG8KNw-tekhiy4rc3kZFviKEayz91Eg2Z5-NnHjCUUx8n9uh1tgt8ic99J-9EYXcmxdgOm0hJtKDrgxfn5dYh8paTb"/>
+</div>
+<h1 class="font-['Manrope'] font-bold text-xl tracking-tight text-[#0077b6] dark:text-sky-400">Serviços</h1>
+</div>
+<button class="hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200 text-[#0077b6] dark:text-sky-400">
+<span class="material-symbols-outlined text-3xl" data-icon="add_circle">add_circle</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 mt-4">
+<!-- Search & Filter Section -->
+<section class="mb-10">
+<div class="relative max-w-2xl">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+</div>
+<input class="block w-full pl-12 pr-4 py-4 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary/20 text-on-surface placeholder-on-surface-variant font-medium" placeholder="Buscar por procedimento ou categoria..." type="text"/>
+</div>
+</section>
+<!-- Bento Grid Service Categories -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Category: Clínica Geral -->
+<div class="md:col-span-12">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="dentistry">dentistry</span>
+<h2 class="text-label-md uppercase tracking-[0.05rem] font-bold text-on-surface-variant">Clínica Geral</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Service Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_32px_64px_rgba(24,28,32,0.04)] hover:scale-[1.02] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-on-surface leading-tight">Limpeza Profilática</h3>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Essencial</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Remoção de tártaro e placa bacteriana com polimento para um sorriso saudável e hálito fresco.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-surface-container">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="text-sm font-medium">45 min</span>
+</div>
+<div class="text-primary font-extrabold text-lg">R$ 250</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_32px_64px_rgba(24,28,32,0.04)] hover:scale-[1.02] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-on-surface leading-tight">Restauração em Resina</h3>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Clínico</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Tratamento de cáries com material estético de alta durabilidade que mimetiza a cor natural do dente.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-surface-container">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="text-sm font-medium">60 min</span>
+</div>
+<div class="text-primary font-extrabold text-lg">R$ 380</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Ortodontia -->
+<div class="md:col-span-12 mt-8">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="orthodontics">orthopedics</span>
+<h2 class="text-label-md uppercase tracking-[0.05rem] font-bold text-on-surface-variant">Ortodontia</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Glassmorphism Highlight Card -->
+<div class="md:col-span-2 relative overflow-hidden bg-gradient-to-br from-primary to-primary-container p-8 rounded-xl text-white shadow-xl group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-2xl font-black mb-2">Invisalign® Full Experience</h3>
+<p class="text-white/80 max-w-md">O sistema de alinhadores transparentes mais avançado do mundo para um tratamento discreto e confortável.</p>
+</div>
+<span class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest border border-white/10">Premium</span>
+</div>
+<div class="flex flex-wrap items-center gap-8 mt-8">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-white/10 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+</div>
+<div>
+<div class="text-[10px] uppercase font-bold opacity-60">Duração Média</div>
+<div class="font-bold">12-18 Meses</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="p-2 bg-white/10 rounded-lg backdrop-blur-sm">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<div>
+<div class="text-[10px] uppercase font-bold opacity-60">A partir de</div>
+<div class="font-bold">R$ 8.500</div>
+</div>
+</div>
+<button class="ml-auto bg-white text-primary px-6 py-3 rounded-full font-bold text-sm hover:bg-white/90 transition-colors">
+                                    Ver Detalhes
+                                </button>
+</div>
+</div>
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/5 rounded-full blur-3xl group-hover:bg-white/10 transition-colors"></div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_32px_64px_rgba(24,28,32,0.04)] hover:scale-[1.02] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-on-surface leading-tight">Aparelho Autoligado</h3>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Alta Tecnologia</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Tratamento ortodôntico mais rápido e menos doloroso comparado ao método tradicional.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-surface-container">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="text-sm font-medium">30 min (Manut.)</span>
+</div>
+<div class="text-primary font-extrabold text-lg">Manut. R$ 180</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category: Estética -->
+<div class="md:col-span-12 mt-8">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="flare">flare</span>
+<h2 class="text-label-md uppercase tracking-[0.05rem] font-bold text-on-surface-variant">Estética e Reabilitação</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_32px_64px_rgba(24,28,32,0.04)] hover:scale-[1.02] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-on-surface leading-tight">Clareamento a Laser</h3>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Estético</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Resultados imediatos em apenas uma sessão para um sorriso visivelmente mais branco e brilhante.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-surface-container">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="text-sm font-medium">90 min</span>
+</div>
+<div class="text-primary font-extrabold text-lg">R$ 1.200</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_32px_64px_rgba(24,28,32,0.04)] hover:scale-[1.02] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-on-surface leading-tight">Facetas de Porcelana</h3>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Premium</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Transformação completa do sorriso com lâminas ultrafinas de cerâmica de alta resistência.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-surface-container">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="text-sm font-medium">120 min</span>
+</div>
+<div class="text-primary font-extrabold text-lg">Sob Consulta</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_32px_64px_rgba(24,28,32,0.04)] hover:scale-[1.02] transition-all duration-300">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-xl font-bold text-on-surface leading-tight">Implante Dentário</h3>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Reabilitação</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Substituição permanente da raiz do dente para restauração total da função e estética.</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-surface-container">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span class="text-sm font-medium">90 min</span>
+</div>
+<div class="text-primary font-extrabold text-lg">R$ 2.800</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Execution -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-end pb-6 px-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_-8px_32px_rgba(24,28,32,0.06)] rounded-t-[1.5rem] z-50">
+<!-- Início -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-[#0077b6] dark:hover:text-sky-300 active:scale-90 transition-all duration-300 ease-out group" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-['Inter'] font-medium text-[10px] tracking-wide uppercase">Início</span>
+</a>
+<!-- Catálogo (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-[#0077b6] text-white rounded-full p-3 mb-1 shadow-lg active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="medical_services">medical_services</span>
+<span class="font-['Inter'] font-medium text-[10px] tracking-wide uppercase">Catálogo</span>
+</a>
+<!-- Agenda -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-[#0077b6] dark:hover:text-sky-300 active:scale-90 transition-all duration-300 ease-out group" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="calendar_month">calendar_month</span>
+<span class="font-['Inter'] font-medium text-[10px] tracking-wide uppercase">Agenda</span>
+</a>
+<!-- Perfil -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-[#0077b6] dark:hover:text-sky-300 active:scale-90 transition-all duration-300 ease-out group" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-['Inter'] font-medium text-[10px] tracking-wide uppercase">Perfil</span>
+</a>
+</nav>
+</body></html>
