@@ -261,7 +261,7 @@ export default function CalendarPage() {
 
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <p className="text-[11px] font-bold text-primary tracking-[0.2em] uppercase mb-2">Schedule Hub</p>
+          <p className="text-[11px] font-bold text-primary tracking-[0.2em] uppercase mb-2">Agenda Semanal</p>
           <div className="flex items-center gap-4">
             <h1 className="text-3xl md:text-5xl font-black text-on-surface tracking-tighter capitalize py-1">
               {daysArr[0].date} – {daysArr[4].date} {today.toLocaleDateString('pt-BR', { month: 'long' })}

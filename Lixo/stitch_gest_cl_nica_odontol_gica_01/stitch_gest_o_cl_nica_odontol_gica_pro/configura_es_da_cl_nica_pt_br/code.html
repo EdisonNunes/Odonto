@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configurações - Clinical Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eef1f6",
+                        "secondary-fixed": "#9feffe",
+                        "on-tertiary-fixed-variant": "#6c3a00",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f7f9ff",
+                        "secondary-container": "#9cecfb",
+                        "secondary": "#006875",
+                        "on-background": "#181c20",
+                        "on-surface-variant": "#404850",
+                        "on-primary-fixed-variant": "#004b74",
+                        "on-tertiary-container": "#fff6f1",
+                        "inverse-surface": "#2d3135",
+                        "on-secondary-fixed-variant": "#004f59",
+                        "surface-container-high": "#e6e8ee",
+                        "on-surface": "#181c20",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f1f4f9",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdcc0",
+                        "inverse-primary": "#94ccff",
+                        "primary": "#005d90",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#864a00",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#016d7a",
+                        "on-primary-container": "#f3f7ff",
+                        "primary-fixed": "#cde5ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e0e2e8",
+                        "on-secondary-fixed": "#001f24",
+                        "surface-dim": "#d7dae0",
+                        "tertiary-fixed-dim": "#ffb877",
+                        "surface-container-highest": "#e0e2e8",
+                        "primary-fixed-dim": "#94ccff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#83d3e1",
+                        "surface": "#f7f9ff",
+                        "surface-container": "#ebeef4",
+                        "outline": "#707881",
+                        "outline-variant": "#bfc7d1",
+                        "on-tertiary-fixed": "#2e1600",
+                        "background": "#f7f9ff",
+                        "tertiary-container": "#a95f00",
+                        "primary-container": "#0077b6",
+                        "on-primary-fixed": "#001d32",
+                        "surface-tint": "#006399",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 w-full bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-sky-700 dark:text-sky-400">menu</span>
+<h1 class="font-['Manrope'] font-bold text-2xl tracking-tight text-sky-700 dark:text-sky-400">Configurações</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container flex items-center justify-center">
+<img alt="Logo da Clínica" data-alt="minimalist professional medical clinic logo with blue abstract tooth shape on a white circular background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6OSejHNA9Zqrx_5xG8TRF_PXw9-XVnXc-VtYxow6SFbqsPSMFpkoHMURVZpZp8LAwpSpBzQclKq2SQeXuk2gICvKApNW85uIzN4EdcRXdVoVJCXoWg7ZblcyAIxrdbyBSXSe1O0TNZBa4BGxDsstvMTnZfYrv9s3r2gSIpRvNjF4DxKWYKudaZ3XX-3u7B8IGaP9qjvisqR5_ZbeMbta_3aQ9BZIUIA6dfppykArQRJhI1CuaF0Sy7cbMd8PK-eh9Ml02En-Bip88"/>
+</div>
+</header>
+<div class="bg-slate-200/50 dark:bg-slate-800/50 h-px w-full"></div>
+<main class="max-w-md mx-auto px-4 py-8 space-y-8">
+<!-- Section: Perfil da Clínica -->
+<section class="space-y-4">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label text-[11px] font-semibold tracking-wider uppercase text-outline">Perfil da Clínica</span>
+<span class="material-symbols-outlined text-primary text-sm">edit</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm space-y-6">
+<div class="flex flex-col items-center gap-3">
+<div class="relative">
+<div class="w-24 h-24 rounded-2xl bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Clinic Logo" data-alt="close up of a modern dental clinic minimalist logo sign on a bright white wall with professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1OnxxjGTYzK5cpzIu5kxNioUQWgKnZzvIb_0HIUTZY1qkwuag1IYRAEMQtbr83qZVqeyWPeBeJyi00W8WwKiVIc-QPu4Samy95U8ybq8lmQD8M20b1TIOe4D4VmaN0JcsyK8DVWyp5NitvEt4sAn5IJSs-0lepfxtKA1_v65XKul77T3geK46uDdukkG4U-1EbwAnHP9HwhoMtK_AvGd_zGpdx7pKpxLp9yfJN_N0eiA2c81TTAj_zYc4LsUgEz2-H1Q-f_8OjSLP"/>
+</div>
+<button class="absolute -bottom-2 -right-2 bg-primary text-on-primary p-2 rounded-xl shadow-lg">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+</div>
+<div class="text-center">
+<h2 class="font-headline font-bold text-xl text-on-surface">Clínica Odonto Curator</h2>
+<p class="text-on-surface-variant text-sm">Matriz Central</p>
+</div>
+</div>
+<div class="space-y-4 pt-4">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container">fingerprint</span>
+<div class="flex-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-widest">CNPJ</p>
+<p class="text-on-surface font-medium">12.345.678/0001-90</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container">location_on</span>
+<div class="flex-1">
+<p class="text-[10px] uppercase font-bold text-outline tracking-widest">Endereço</p>
+<p class="text-on-surface font-medium leading-relaxed">Av. Paulista, 1000 - Bela Vista, São Paulo - SP</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Horário de Funcionamento -->
+<section class="space-y-4">
+<span class="font-label text-[11px] font-semibold tracking-wider uppercase text-outline">Horário de Funcionamento</span>
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden">
+<div class="p-4 space-y-3">
+<div class="flex justify-between items-center py-2 border-b border-surface-container-low">
+<span class="text-on-surface font-medium">Segunda a Sexta</span>
+<div class="flex items-center gap-2">
+<span class="bg-secondary-container/30 text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold">08:00 — 18:00</span>
+</div>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-surface-container-low">
+<span class="text-on-surface font-medium">Sábado</span>
+<div class="flex items-center gap-2">
+<span class="bg-secondary-container/30 text-on-secondary-container px-3 py-1 rounded-full text-xs font-bold">09:00 — 13:00</span>
+</div>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-outline font-medium">Domingo</span>
+<span class="text-error font-semibold text-xs uppercase tracking-tighter">Fechado</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Segurança e Acesso -->
+<section class="space-y-4">
+<span class="font-label text-[11px] font-semibold tracking-wider uppercase text-outline">Segurança e Acesso</span>
+<div class="grid grid-cols-1 gap-3">
+<button class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-2xl hover:bg-sky-50 transition-colors group text-left">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">lock_reset</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-sm">Alterar Senha</p>
+<p class="text-xs text-on-surface-variant">Última alteração há 3 meses</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-2xl">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">face</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-sm">Biometria</p>
+<p class="text-xs text-on-surface-variant">Ativar acesso rápido</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<button class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-2xl hover:bg-sky-50 transition-colors group text-left">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined">manage_accounts</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-sm">Gerenciar Usuários</p>
+<p class="text-xs text-on-surface-variant">4 usuários ativos</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Section: Notificações -->
+<section class="space-y-4">
+<span class="font-label text-[11px] font-semibold tracking-wider uppercase text-outline">Notificações</span>
+<div class="bg-surface-container-lowest rounded-2xl p-2 space-y-1">
+<label class="flex items-center justify-between p-3 rounded-xl hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm">calendar_month</span>
+<span class="text-sm font-medium">Alertas de Agenda</span>
+</div>
+<input checked="" class="w-5 h-5 rounded-md border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded-xl hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm">inventory_2</span>
+<span class="text-sm font-medium">Lembretes de Estoque</span>
+</div>
+<input class="w-5 h-5 rounded-md border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded-xl hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-sm">payments</span>
+<span class="text-sm font-medium">Relatórios Financeiros</span>
+</div>
+<input checked="" class="w-5 h-5 rounded-md border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+</label>
+</div>
+</section>
+<!-- Footer Actions -->
+<div class="pt-4 flex flex-col gap-3">
+<button class="w-full bg-primary text-on-primary py-4 rounded-2xl font-bold font-headline shadow-lg shadow-primary/20 flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+                Salvar Alterações
+            </button>
+<button class="w-full text-error py-4 rounded-2xl font-bold font-headline flex items-center justify-center gap-2 border border-error/10 hover:bg-error/5 transition-colors">
+                Sair da Conta
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl shadow-[0_-8px_32px_rgba(0,0,0,0.04)] rounded-t-[2rem]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-sky-600 dark:hover:text-sky-300 transition-transform active:scale-95 duration-150 cursor-pointer">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase">Início</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-sky-600 dark:hover:text-sky-300 transition-transform active:scale-95 duration-150 cursor-pointer">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase">Agenda</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-sky-600 dark:hover:text-sky-300 transition-transform active:scale-95 duration-150 cursor-pointer">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase">Pacientes</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-sky-100/50 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 rounded-2xl px-5 py-2 transition-transform active:scale-95 duration-150 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase">Ajustes</span>
+</div>
+</nav>
+</body></html>

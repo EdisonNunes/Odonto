@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "tertiary-fixed": "#ffdcc0",
+                "on-secondary": "#ffffff",
+                "surface-variant": "#e0e2e8",
+                "on-primary-fixed-variant": "#004b74",
+                "on-error": "#ffffff",
+                "on-background": "#181c20",
+                "primary-container": "#0077b6",
+                "surface-bright": "#f7f9ff",
+                "on-tertiary-fixed-variant": "#6c3a00",
+                "inverse-surface": "#2d3135",
+                "surface-tint": "#006399",
+                "surface-container-high": "#e6e8ee",
+                "outline-variant": "#bfc7d1",
+                "on-tertiary": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "error-container": "#ffdad6",
+                "surface-container-highest": "#e0e2e8",
+                "surface": "#f7f9ff",
+                "inverse-primary": "#94ccff",
+                "tertiary-fixed-dim": "#ffb877",
+                "primary-fixed-dim": "#94ccff",
+                "on-primary-container": "#f3f7ff",
+                "on-tertiary-fixed": "#2e1600",
+                "on-tertiary-container": "#fff6f1",
+                "on-secondary-fixed-variant": "#004f59",
+                "secondary-container": "#9cecfb",
+                "on-secondary-fixed": "#001f24",
+                "primary": "#005d90",
+                "secondary-fixed": "#9feffe",
+                "error": "#ba1a1a",
+                "secondary-fixed-dim": "#83d3e1",
+                "on-surface": "#181c20",
+                "on-primary-fixed": "#001d32",
+                "inverse-on-surface": "#eef1f6",
+                "tertiary": "#864a00",
+                "on-primary": "#ffffff",
+                "surface-dim": "#d7dae0",
+                "on-error-container": "#93000a",
+                "surface-container-low": "#f1f4f9",
+                "secondary": "#006875",
+                "primary-fixed": "#cde5ff",
+                "on-secondary-container": "#016d7a",
+                "outline": "#707881",
+                "background": "#f7f9ff",
+                "on-surface-variant": "#404850",
+                "tertiary-container": "#a95f00",
+                "surface-container": "#ebeef4"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "1.5rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-28 pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 py-4 backdrop-blur-xl bg-[#f1f4f9] dark:bg-[#181c20] rounded-b-[1.5rem] shadow-[0_32px_64px_rgba(24,28,32,0.04)]">
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#0077b6] hover:bg-[#e0e2e8] rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-manrope font-bold text-xl tracking-tight text-[#0077b6]">Orçamento de Tratamento</h1>
+</div>
+<div class="flex items-center gap-3">
+<span class="hidden md:block font-manrope font-semibold text-sm text-on-surface-variant">Dr. Ricardo Silva</span>
+<img alt="Foto do Dentista" class="w-10 h-10 rounded-full object-cover border-2 border-primary-container" data-alt="Professional portrait of a male dentist with a kind smile wearing white clinical attire in a brightly lit modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx-f1f0OMYiHfZ10pi4ikQUtL7zPFzYEHmqd-V_y8a0UpmzYRbuk9DLyqBkUaWoEby5K_4Wiiz1c9xJeoSANitsHmVIRnAI7tKTGh5WsA-hsktIyUoM3UftEgPnCB-ZiEpCKRv7RakpDzAbj5TEc4WzeVEZl_OwKN89x3i77kleAS838JKOaL-TZl-9nJCeTl1DVNfMMtcIGhmgNGlgtVxrg_UB-HNsdffS1rLZGoOR8VFhBsGMj-9yLxBu3zhXf51a25qKlmbeqKV"/>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 md:px-8 mt-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Patient & Items (Bento Style) -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Patient Selection Card -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border-none">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-on-surface font-headline font-bold text-lg">Paciente</h2>
+<span class="text-primary text-xs font-label font-semibold tracking-widest">PRONTUÁRIO #8821</span>
+</div>
+<div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-xl">
+<img alt="Paciente" class="w-14 h-14 rounded-full object-cover" data-alt="Close-up portrait of a middle-aged woman with a gentle expression and clear skin, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7-mdjbeKylxJDBlIAUn30KxxCgruV_h8bEdc7HlTlHzFEupOBUY7AV2oWCSlcR11uPNqzsOOSozWN_QAwZRemPDHHSRQWHo10vc5-3uhA4zZf61lNzHz-ThjWmYNKQszrcB1oD3XrqCvmAzPsYjNUhSlRW5nwM22ui93mcmPnE-Y8dOU7XWZaruXLRDcd1neAYUpFJXJm4jFZXU5lvp74hZlhk964DA6Ey6mjvvxiu8rcN9x9gpgVWBxZCNY4IvW1KXdZujwWkZHa"/>
+<div class="flex-1">
+<p class="font-headline font-bold text-on-surface">Mariana Guimarães</p>
+<p class="text-sm text-on-surface-variant font-body">Última consulta: 12 Out 2023</p>
+</div>
+<button class="text-primary p-2 hover:bg-primary-container/10 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</div>
+</section>
+<!-- Treatment Items -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-on-surface font-headline font-bold text-lg">Procedimentos</h2>
+<button class="flex items-center gap-2 bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full text-sm font-semibold hover:bg-secondary-fixed transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                            Adicionar Serviço
+                        </button>
+</div>
+<!-- Items List -->
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="group flex flex-col md:flex-row md:items-center gap-4 p-4 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors">
+<div class="flex-1">
+<label class="block text-[10px] font-label font-bold text-on-surface-variant mb-1 tracking-wider uppercase">Serviço</label>
+<select class="w-full bg-transparent border-none focus:ring-0 font-headline font-semibold text-on-surface p-0">
+<option>Limpeza e Profilaxia</option>
+<option>Restauração Resina</option>
+<option>Extração Simples</option>
+<option>Clareamento a Laser</option>
+</select>
+</div>
+<div class="w-24">
+<label class="block text-[10px] font-label font-bold text-on-surface-variant mb-1 tracking-wider uppercase">Qtd</label>
+<input class="w-full bg-transparent border-none focus:ring-0 font-headline font-semibold text-on-surface p-0" type="number" value="1"/>
+</div>
+<div class="w-32 text-right">
+<label class="block text-[10px] font-label font-bold text-on-surface-variant mb-1 tracking-wider uppercase">Subtotal</label>
+<span class="font-headline font-bold text-primary">R$ 250,00</span>
+</div>
+<button class="text-error/40 hover:text-error p-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- Item 2 -->
+<div class="group flex flex-col md:flex-row md:items-center gap-4 p-4 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors">
+<div class="flex-1">
+<label class="block text-[10px] font-label font-bold text-on-surface-variant mb-1 tracking-wider uppercase">Serviço</label>
+<select class="w-full bg-transparent border-none focus:ring-0 font-headline font-semibold text-on-surface p-0">
+<option>Restauração Resina (Complexa)</option>
+<option>Limpeza e Profilaxia</option>
+<option>Clareamento a Laser</option>
+</select>
+</div>
+<div class="w-24">
+<label class="block text-[10px] font-label font-bold text-on-surface-variant mb-1 tracking-wider uppercase">Qtd</label>
+<input class="w-full bg-transparent border-none focus:ring-0 font-headline font-semibold text-on-surface p-0" type="number" value="2"/>
+</div>
+<div class="w-32 text-right">
+<label class="block text-[10px] font-label font-bold text-on-surface-variant mb-1 tracking-wider uppercase">Subtotal</label>
+<span class="font-headline font-bold text-primary">R$ 700,00</span>
+</div>
+<button class="text-error/40 hover:text-error p-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Financials & Payment -->
+<aside class="lg:col-span-4 space-y-6">
+<!-- Financial Summary Card -->
+<section class="bg-primary text-on-primary rounded-xl p-8 shadow-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container rounded-full blur-[60px] opacity-20 -mr-16 -mt-16"></div>
+<h2 class="font-headline font-bold text-xl mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                        Resumo
+                    </h2>
+<div class="space-y-4 font-body">
+<div class="flex justify-between items-center text-on-primary/70">
+<span>Total Bruto</span>
+<span>R$ 950,00</span>
+</div>
+<div class="flex justify-between items-center">
+<span>Desconto</span>
+<div class="flex items-center gap-2">
+<input class="w-12 bg-white/10 border-none rounded-lg text-right text-sm focus:ring-1 focus:ring-white/30 py-1" type="text" value="10"/>
+<span>%</span>
+</div>
+</div>
+<div class="pt-4 border-t border-on-primary/10 flex justify-between items-end">
+<span class="font-headline font-semibold text-lg">Total Líquido</span>
+<span class="font-headline font-extrabold text-3xl">R$ 855,00</span>
+</div>
+</div>
+</section>
+<!-- Payment Methods Card -->
+<section class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
+<h2 class="text-on-surface font-headline font-bold text-lg mb-4">Pagamento</h2>
+<div class="grid grid-cols-2 gap-3 mb-6">
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border border-primary/20 bg-primary-container text-on-primary-container transition-all">
+<span class="material-symbols-outlined" data-icon="qr_code_2">qr_code_2</span>
+<span class="text-xs font-semibold">PIX</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined" data-icon="credit_card">credit_card</span>
+<span class="text-xs font-semibold">CARTÃO</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined" data-icon="barcode_scanner">barcode_scanner</span>
+<span class="text-xs font-semibold">BOLETO</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+<span class="text-xs font-semibold">OUTROS</span>
+</button>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-[10px] font-label font-bold text-on-surface-variant mb-2 tracking-wider uppercase">Parcelamento</label>
+<select class="w-full bg-surface-container-low rounded-xl border-none focus:ring-primary text-sm font-semibold p-3">
+<option>À vista (5% desconto extra)</option>
+<option>2x sem juros</option>
+<option>3x sem juros</option>
+<option selected="">6x fixas de R$ 142,50</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Action Buttons -->
+<div class="space-y-3">
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-headline font-bold text-lg shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                        Salvar Orçamento
+                    </button>
+<button class="w-full py-4 bg-surface-container-highest text-primary rounded-xl font-headline font-bold text-lg flex items-center justify-center gap-2 hover:bg-outline-variant transition-all">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+                        Gerar PDF para o Paciente
+                    </button>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar (Visible only on mobile/tablet) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 backdrop-blur-2xl bg-white/80 dark:bg-[#181c20]/80 rounded-t-[1.5rem] shadow-[0_-8px_32px_rgba(24,28,32,0.06)]">
+<button class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] p-3 hover:bg-[#f1f4f9] rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-inter text-[10px] uppercase tracking-wider font-semibold mt-1">Início</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] p-3 hover:bg-[#f1f4f9] rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] uppercase tracking-wider font-semibold mt-1">Pacientes</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-[#0077b6] text-white rounded-full p-3 shadow-lg active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-inter text-[10px] uppercase tracking-wider font-semibold mt-1">Orçamentos</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#44474e] dark:text-[#c4c6cf] p-3 hover:bg-[#f1f4f9] rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-inter text-[10px] uppercase tracking-wider font-semibold mt-1">Agenda</span>
+</button>
+</nav>
+<!-- Desktop Navigation Side Indicator (Clinical Curator Detail) -->
+<div class="hidden md:flex fixed left-6 top-1/2 -translate-y-1/2 flex-col gap-8 py-8 px-2 bg-surface-container-high/50 backdrop-blur rounded-full shadow-sm">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+<button class="text-primary">
+<span class="material-symbols-outlined" data-icon="receipt_long" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+</button>
+</div>
+</body></html>

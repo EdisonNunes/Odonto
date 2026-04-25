@@ -12,6 +12,8 @@ interface Profile {
   role: UserRole;
   nome: string;
   apelido: string;
+  clinica_nome: string;
+  clinica_logo: string;
 }
 
 interface AuthContextType {
@@ -57,14 +59,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const { data, error } = await supabase
         .from('profiles')
-        .select('*')
+        .select('*, clinicas(nome, logo_url)')
         .eq('id', uid)
         .single();
 
       if (error) {
         console.error('Error fetching profile:', error);
       } else {
-        setProfile(data);
+        const clinica_nome = (data as any)?.clinicas?.nome || '';
+        const clinica_logo = (data as any)?.clinicas?.logo_url || '';
+        setProfile({ ...data, clinica_nome, clinica_logo });
       }
     } finally {
       setLoading(false);

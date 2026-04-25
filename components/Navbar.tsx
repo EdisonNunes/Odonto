@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { 
@@ -9,13 +9,16 @@ import {
   Calendar, 
   BadgeDollarSign, 
   ShoppingBag,
+  ShoppingCart,
   Bell,
   Settings,
   Plus,
-  Home
+  Home,
+  Wrench,
+  ChevronDown
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '@/hooks/use-auth';
 import ZoomableImage from './ZoomableImage';
 
@@ -27,9 +30,18 @@ const navItems = [
   { name: 'Financeiro', icon: BadgeDollarSign, href: '/financeiro' },
 ];
 
+const manutencaoSubItems = [
+  { name: 'Compras', icon: ShoppingCart, href: '/manutencao/compras', adminOnly: false },
+  { name: 'Usuários', icon: Users, href: '/manutencao/usuarios', adminOnly: true },
+];
+
 export function Navbar() {
   const pathname = usePathname();
   const { profile, signOut } = useAuth();
+  const [manutencaoOpen, setManutencaoOpen] = useState(pathname.startsWith('/manutencao'));
+
+  const isAdmin = profile?.role === 'Administrador';
+  const isManutencaoActive = pathname.startsWith('/manutencao');
 
   if (pathname === '/login') return null;
 
@@ -37,10 +49,14 @@ export function Navbar() {
     <>
       {/* Desktop Sidebar */}
       <aside className="fixed left-0 top-0 h-full w-64 bg-surface border-r border-border hidden lg:flex flex-col z-50">
-        <Link href="/" className="p-8 flex items-center gap-3 hover:opacity-80 transition-opacity">
-          <div className="w-8 h-8 rounded-lg bento-gradient" />
-          <span className="font-heading font-black text-xl text-on-surface tracking-tighter truncate">
-            {profile?.nome || 'Clinica Odonto'}
+        <Link href="/" className="px-6 py-8 flex flex-col items-center gap-4 hover:opacity-80 transition-opacity text-center">
+          {profile?.clinica_logo ? (
+            <img src={profile.clinica_logo} alt="Logo" className="w-20 h-20 rounded-2xl object-cover shadow-sm" />
+          ) : (
+            <div className="w-20 h-20 rounded-2xl bento-gradient shadow-sm" />
+          )}
+          <span className="font-heading font-black text-xl text-on-surface tracking-tight leading-tight break-words w-full">
+            {profile?.clinica_nome || 'Clínica'}
           </span>
         </Link>
 
@@ -63,6 +79,63 @@ export function Navbar() {
               </Link>
             );
           })}
+
+          {/* Manutenção com submenu */}
+          <div>
+            <button
+              onClick={() => setManutencaoOpen(!manutencaoOpen)}
+              className={cn(
+                "w-full flex items-center gap-4 px-6 py-4 rounded-2xl transition-all font-semibold text-sm",
+                isManutencaoActive
+                  ? "bg-primary/5 text-primary border border-primary/10"
+                  : "text-slate-500 hover:text-primary hover:bg-slate-50"
+              )}
+            >
+              <Wrench size={18} />
+              <span className="flex-1 text-left">Manutenção</span>
+              <motion.span
+                animate={{ rotate: manutencaoOpen ? 180 : 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <ChevronDown size={14} />
+              </motion.span>
+            </button>
+
+            <AnimatePresence>
+              {manutencaoOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden"
+                >
+                  <div className="ml-4 mt-1 space-y-1 border-l-2 border-primary/10 pl-4">
+                    {manutencaoSubItems
+                      .filter((sub) => !sub.adminOnly || isAdmin)
+                      .map((sub) => {
+                        const isSubActive = pathname === sub.href;
+                        return (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            className={cn(
+                              "flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm",
+                              isSubActive
+                                ? "bg-primary/5 text-primary border border-primary/10"
+                                : "text-slate-500 hover:text-primary hover:bg-slate-50"
+                            )}
+                          >
+                            <sub.icon size={16} />
+                            <span>{sub.name}</span>
+                          </Link>
+                        );
+                      })}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </nav>
 
         <div className="p-4 mt-auto space-y-4">
@@ -76,14 +149,14 @@ export function Navbar() {
             <div className="w-8 h-8 rounded-full bg-slate-200 overflow-hidden relative border border-border shrink-0">
               <ZoomableImage 
                 src="https://picsum.photos/seed/doctor/200" 
-                alt={profile?.nome || 'User'} 
+                alt={profile?.apelido || 'User'} 
                 fill
                 className="object-cover"
                 referrerPolicy="no-referrer"
               />
             </div>
             <div className="overflow-hidden">
-              <p className="text-[10px] font-black text-on-surface leading-none truncate">{profile?.nome || 'Usuário'}</p>
+              <p className="text-[10px] font-black text-on-surface leading-none truncate">{profile?.apelido || 'Usuário'}</p>
               <p className="text-[9px] font-bold text-on-surface-variant leading-none mt-1 uppercase tracking-widest">{profile?.role || 'Clinico'}</p>
             </div>
           </div>
@@ -94,8 +167,12 @@ export function Navbar() {
       {/* Top Header for Mobile & Desktop (notifications/etc) */}
       <header className="lg:pl-64 h-20 bg-surface/80 backdrop-blur-md sticky top-0 border-b border-border z-40 flex items-center justify-between px-8">
         <Link href="/" className="lg:hidden flex items-center gap-2 hover:opacity-80 transition-opacity">
-          <div className="w-8 h-8 rounded-lg bento-gradient" />
-          <span className="font-heading font-black text-lg text-on-surface tracking-tighter">Clinica</span>
+          {profile?.clinica_logo ? (
+            <img src={profile.clinica_logo} alt="Logo" className="w-8 h-8 rounded-lg object-cover" />
+          ) : (
+            <div className="w-8 h-8 rounded-lg bento-gradient" />
+          )}
+          <span className="font-heading font-black text-lg text-on-surface tracking-tighter">{profile?.clinica_nome || 'Clínica'}</span>
         </Link>
         
         <div className="hidden lg:flex items-center gap-3">

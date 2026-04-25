@@ -46,7 +46,7 @@ export default function FinancePage() {
     try {
       // Fetch transactions
       const { data: transData, error: transError } = await supabase
-        .from('transacoes')
+        .from('financeiro')
         .select('*')
         .eq('clinica_id', profile.clinica_id)
         .order('data', { ascending: true });
@@ -56,8 +56,8 @@ export default function FinancePage() {
         setTransactions(transData || []);
         
         // Calculate stats
-        const totalRec = transData?.reduce((acc, curr) => curr.tipo === 'Receita' ? acc + Number(curr.valor) : acc, 0) || 0;
-        const totalDes = transData?.reduce((acc, curr) => curr.tipo === 'Despesa' ? acc + Number(curr.valor) : acc, 0) || 0;
+        const totalRec = transData?.reduce((acc, curr) => curr.tipo === 'Ganhos' ? acc + Number(curr.valor) : acc, 0) || 0;
+        const totalDes = transData?.reduce((acc, curr) => curr.tipo === 'Custos' ? acc + Number(curr.valor) : acc, 0) || 0;
         const profit = totalRec - totalDes;
         const margin = totalRec > 0 ? (profit / totalRec) * 100 : 0;
         
@@ -69,7 +69,7 @@ export default function FinancePage() {
           const date = new Date(curr.data);
           const monthName = months[date.getMonth()];
           if (!acc[monthName]) acc[monthName] = { name: monthName, receita: 0, despesas: 0 };
-          if (curr.tipo === 'Receita') acc[monthName].receita += Number(curr.valor);
+          if (curr.tipo === 'Ganhos') acc[monthName].receita += Number(curr.valor);
           else acc[monthName].despesas += Number(curr.valor);
           return acc;
         }, {});

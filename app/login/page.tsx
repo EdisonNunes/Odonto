@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { 
   Plus, 
@@ -19,6 +19,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { supabase } from '@/lib/supabase';
 
+
 const loginSchema = z.object({
   email: z.string().email('Insira um e-mail válido').min(1, 'O e-mail é obrigatório'),
   password: z.string().min(6, 'A senha deve ter pelo menos 6 caracteres'),
@@ -27,6 +28,13 @@ const loginSchema = z.object({
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
+  const [clinicaNome, setClinicaNome] = useState('Clínica');
+
+  useEffect(() => {
+    supabase.from('clinicas').select('nome').limit(1).single()
+      .then(({ data }) => { if (data?.nome) setClinicaNome(data.nome); });
+  }, []);
+
   const {
     register,
     handleSubmit,
@@ -73,7 +81,7 @@ export default function LoginPage() {
               <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-xl flex items-center justify-center border border-white/20 shadow-xl">
                 <Plus size={32} className="text-white" />
               </div>
-              <span className="font-heading font-black text-3xl text-white tracking-tighter">Clinica Odonto</span>
+              <span className="font-heading font-black text-3xl text-white tracking-tighter">{clinicaNome}</span>
             </div>
 
             <h1 className="text-6xl lg:text-7xl font-black text-white leading-[0.95] tracking-[-0.05em] mb-10">
@@ -108,7 +116,7 @@ export default function LoginPage() {
           <div className="w-full max-w-sm mx-auto space-y-12">
             <div className="lg:hidden flex items-center gap-3 mb-12">
               <Plus size={28} className="text-primary" />
-              <span className="font-heading font-black text-2xl text-on-surface tracking-tighter">Clinica Odonto</span>
+              <span className="font-heading font-black text-2xl text-on-surface tracking-tighter">{clinicaNome}</span>
             </div>
 
             <header>

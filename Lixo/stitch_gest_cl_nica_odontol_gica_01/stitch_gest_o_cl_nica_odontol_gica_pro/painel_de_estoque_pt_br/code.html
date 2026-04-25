@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Estoque de Materiais - Clinical Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#016d7a",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#004f59",
+                        "on-background": "#181c20",
+                        "primary": "#005d90",
+                        "on-primary-container": "#f3f7ff",
+                        "surface-bright": "#f7f9ff",
+                        "secondary": "#006875",
+                        "surface-container-high": "#e6e8ee",
+                        "tertiary-fixed-dim": "#ffb877",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#83d3e1",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#9feffe",
+                        "on-secondary-fixed": "#001f24",
+                        "background": "#f7f9ff",
+                        "tertiary-fixed": "#ffdcc0",
+                        "primary-fixed": "#cde5ff",
+                        "inverse-on-surface": "#eef1f6",
+                        "tertiary-container": "#a95f00",
+                        "surface-container": "#ebeef4",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f7f9ff",
+                        "outline-variant": "#bfc7d1",
+                        "outline": "#707881",
+                        "on-primary-fixed-variant": "#004b74",
+                        "inverse-primary": "#94ccff",
+                        "on-surface": "#181c20",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#94ccff",
+                        "on-tertiary-container": "#fff6f1",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001d32",
+                        "inverse-surface": "#2d3135",
+                        "on-surface-variant": "#404850",
+                        "surface-container-highest": "#e0e2e8",
+                        "tertiary": "#864a00",
+                        "surface-tint": "#006399",
+                        "primary-container": "#0077b6",
+                        "surface-variant": "#e0e2e8",
+                        "on-tertiary-fixed-variant": "#6c3a00",
+                        "on-tertiary-fixed": "#2e1600",
+                        "surface-dim": "#d7dae0",
+                        "secondary-container": "#9cecfb",
+                        "surface-container-low": "#f1f4f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-[#f1f4f9] flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container overflow-hidden">
+<img alt="Clinic Administrator Profile" class="w-full h-full object-cover" data-alt="professional portrait of a clinic administrator in a modern medical setting, soft lighting, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4Ivktf1GIzQ_Iy5ijOde6cNAOFYUPL6as1grFld3Oig8pvaNolxjBs2YQ6EHtVBXUU69C7h8CT9vVrcOhAJq8jktiLmC_CjoFoY7kEj02Zau7dPlbEBjPouYOvdACH8gnfBX6uultRoZULD_XWWi2mbnucwXL5ZPg2pLVqAvmUDoFq3kNafcqHkTewJ-p7R8UFeG4zZmblRSk_WuBPZ0PYlty2wvv9jhZey__2SZcxJ1zLI8Wi9SxRa_U7qTeknPkBnncmdtH0sYJ"/>
+</div>
+<h1 class="text-lg font-extrabold tracking-tighter text-[#005d90] font-['Manrope']">Estoque de Materiais</h1>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[#005d90] cursor-pointer" data-icon="notifications">notifications</span>
+</div>
+</header>
+<main class="px-6 space-y-8 mt-4">
+<!-- Dashboard Highlights: Bento Style -->
+<section class="grid grid-cols-2 gap-4">
+<div class="col-span-2 bg-gradient-to-br from-primary to-primary-container p-6 rounded-xl text-on-primary-container shadow-sm flex flex-col justify-between aspect-[2/1]">
+<div>
+<p class="text-xs font-label font-semibold tracking-wider uppercase opacity-80">Valor em Estoque</p>
+<h2 class="text-3xl font-extrabold mt-1">R$ 12.450,80</h2>
+</div>
+<div class="flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span>+4% que o mês anterior</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl flex flex-col gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="inventory_2">inventory_2</span>
+<p class="text-xs font-label font-semibold tracking-wider uppercase text-on-surface-variant">Total Itens</p>
+<p class="text-2xl font-bold">1,248</p>
+</div>
+<div class="bg-error-container p-5 rounded-xl flex flex-col gap-2">
+<span class="material-symbols-outlined text-error" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<p class="text-xs font-label font-semibold tracking-wider uppercase text-on-error-container">Alertas Críticos</p>
+<p class="text-2xl font-bold text-on-error-container">12</p>
+</div>
+</section>
+<!-- Search & Filters -->
+<section class="space-y-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-full py-4 pl-12 pr-6 focus:ring-2 focus:ring-primary/20 transition-all text-on-surface placeholder:text-outline" placeholder="Buscar materiais..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-5 py-2 bg-primary text-on-primary rounded-full text-sm font-semibold whitespace-nowrap">Todos</button>
+<button class="px-5 py-2 bg-surface-container-highest text-on-surface-variant rounded-full text-sm font-semibold whitespace-nowrap">Anestésicos</button>
+<button class="px-5 py-2 bg-surface-container-highest text-on-surface-variant rounded-full text-sm font-semibold whitespace-nowrap">Descartáveis</button>
+<button class="px-5 py-2 bg-surface-container-highest text-on-surface-variant rounded-full text-sm font-semibold whitespace-nowrap">Cirúrgicos</button>
+</div>
+</section>
+<!-- Material List -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h3 class="text-xl font-bold text-on-surface">Materiais Recentes</h3>
+<span class="text-sm font-semibold text-primary">Ver Tudo</span>
+</div>
+<!-- Material Card 1: Critical -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex gap-4 items-center">
+<div class="w-20 h-20 rounded-lg bg-surface-container-low overflow-hidden flex-shrink-0">
+<img alt="Lidocaína 2%" class="w-full h-full object-cover" data-alt="close up of dental anesthesia carpules in a sterile medical tray with bright clean lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOzb18lI9gPYu2VT9GWNnjVZf0yLA2qQN5wUFxRK3i3SQzuA92bbkDgYtf61wL1WZIslc8X_n8oDxAH_WAT6g76vauiAeTDSWT4mfCSQHmOdv2C8rHV8cci05Kgzzmn2ASGP19SLfXOFP0LNkqRBxag_AnmoYVk7zqU0Xm720_VVRRBgdXIOX6fyt-sla_rqif7zNBHAJNucOCg6qrmGmjsH4qbUt17Rz3AzqwjvevVR9EDCKhQOF_0bBPFNHUxt5q3Q96v87uaR4D"/>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface leading-tight">Lidocaína 2% com Epinefrina</h4>
+<span class="material-symbols-outlined text-error text-lg" data-icon="error" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<div class="flex justify-between text-xs font-semibold">
+<span class="text-on-surface-variant">Qtd: 15 / 50 min</span>
+<span class="text-error">Crítico</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error w-[30%]"></div>
+</div>
+</div>
+</div>
+<!-- Material Card 2: Warning -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex gap-4 items-center">
+<div class="w-20 h-20 rounded-lg bg-surface-container-low overflow-hidden flex-shrink-0">
+<img alt="Luvas Nitrílicas" class="w-full h-full object-cover" data-alt="box of blue nitrile medical gloves in a bright clinical setting, professional health environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt75IGte7gOghNOrn5IhjP6U5olElq9J908vVR-gsOvutPworhRvJjwuQfTjO_3ShNR7OFNF4lnTZGd33RqYPKb-L96kUD70n3SfmneP87yXsdyNq0bRVH69vPA57zke8Uv2xHe9bS8fgW_FHlajBc3Jcr1zZ7AJ9bRIBDVg46liEhaerJJ6-nQ9d2eQX0cKQSEGciNuyZi5XSR19HKe4_WXwTnIefLQwSR9cxMZAYstNsT3eg78ov3iY5tRFtBVW9jvbNtWcAVI0n"/>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface leading-tight">Luvas Nitrílicas (Tam. M)</h4>
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="priority_high">priority_high</span>
+</div>
+<div class="flex justify-between text-xs font-semibold">
+<span class="text-on-surface-variant">Qtd: 120 / 200 min</span>
+<span class="text-tertiary">Baixo</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[60%]"></div>
+</div>
+</div>
+</div>
+<!-- Material Card 3: Healthy -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex gap-4 items-center">
+<div class="w-20 h-20 rounded-lg bg-surface-container-low overflow-hidden flex-shrink-0">
+<img alt="Máscaras Cirúrgicas" class="w-full h-full object-cover" data-alt="stack of white surgical face masks with soft focus medical instruments in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFe2c6_0g8rmSiTtVyEzjAQ4-BcnAe3yAf1l0Cp9oA_7jxT_dsQ1abiFjm0OhBAkkjCZYqWSgglXAptW7cZnl_-zFXitXy5TOaHw-BMTI3L4qQ3fS2WY-CCHGp9r9etOGr-yONA_cr8yJoBhVGmjeJJNHLdZPYLYjHzkTDerI0r0jkoQSuIIforFfXD9HhswRGP0hp9awYt9ZSshWmfU8frHZ6U9uSnnZq-ZeRxAhL3v2AieAIOFAlkqM9JlPcrQMz9PJ16EccwjAv"/>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-on-surface leading-tight">Máscaras Triplas (Cx. 50)</h4>
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex justify-between text-xs font-semibold">
+<span class="text-on-surface-variant">Qtd: 450 / 100 min</span>
+<span class="text-secondary">Estável</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-full"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-6 bg-white/80 dark:bg-[#181c20]/80 backdrop-blur-xl shadow-[0_-8px_32px_rgba(0,0,0,0.04)] rounded-t-[24px] z-50">
+<a class="flex flex-col items-center justify-center bg-[#0077b6]/10 text-[#005d90] dark:text-[#94ccff] rounded-2xl px-5 py-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#41484d] dark:text-[#bfc7d1] px-5 py-2 hover:bg-[#f1f4f9] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase mt-1">Suppliers</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#41484d] dark:text-[#bfc7d1] px-5 py-2 hover:bg-[#f1f4f9] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#41484d] dark:text-[#bfc7d1] px-5 py-2 hover:bg-[#f1f4f9] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase mt-1">Alerts</span>
+</a>
+</nav>
+</body></html>

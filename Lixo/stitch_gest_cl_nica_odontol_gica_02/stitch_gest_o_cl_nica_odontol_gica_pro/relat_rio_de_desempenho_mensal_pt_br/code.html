@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f1f4f9",
+                    "secondary-fixed-dim": "#83d3e1",
+                    "on-primary-fixed-variant": "#004b74",
+                    "secondary-fixed": "#9feffe",
+                    "outline-variant": "#bfc7d1",
+                    "on-secondary-fixed-variant": "#004f59",
+                    "surface-container-high": "#e6e8ee",
+                    "on-primary-container": "#f3f7ff",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#94ccff",
+                    "background": "#f7f9ff",
+                    "primary-container": "#0077b6",
+                    "on-surface-variant": "#404850",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2d3135",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#181c20",
+                    "primary-fixed": "#cde5ff",
+                    "tertiary-fixed": "#ffdcc0",
+                    "surface-bright": "#f7f9ff",
+                    "secondary": "#006875",
+                    "primary-fixed-dim": "#94ccff",
+                    "on-primary-fixed": "#001d32",
+                    "primary": "#005d90",
+                    "surface-container": "#ebeef4",
+                    "on-secondary-container": "#016d7a",
+                    "on-tertiary-fixed": "#2e1600",
+                    "tertiary-container": "#a95f00",
+                    "outline": "#707881",
+                    "surface-dim": "#d7dae0",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#9cecfb",
+                    "surface-tint": "#006399",
+                    "surface-variant": "#e0e2e8",
+                    "surface-container-highest": "#e0e2e8",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb877",
+                    "tertiary": "#864a00",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#001f24",
+                    "inverse-on-surface": "#eef1f6",
+                    "on-tertiary-container": "#fff6f1",
+                    "surface": "#f7f9ff",
+                    "on-tertiary-fixed-variant": "#6c3a00",
+                    "on-background": "#181c20"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-6 py-4 w-full sticky top-0 z-50 backdrop-blur-xl bg-opacity-80 bg-[#f1f4f9] dark:bg-slate-900 shadow-[0_32px_64px_-12px_rgba(24,28,32,0.06)] rounded-b-[2rem]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-[#005d90] dark:text-blue-300">Desempenho Mensal</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden md:flex gap-6 mr-8">
+<span class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#0077b6] cursor-pointer transition-colors">Início</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#0077b6] cursor-pointer transition-colors">Agenda</span>
+<span class="text-slate-500 dark:text-slate-400 font-medium hover:text-[#0077b6] cursor-pointer transition-colors">Pacientes</span>
+<span class="text-[#005d90] dark:text-blue-300 font-bold">Relatórios</span>
+</div>
+<button class="p-2 rounded-full hover:bg-blue-50/50 dark:hover:bg-blue-900/20 transition-colors">
+<span class="material-symbols-outlined text-[#0077b6] dark:text-blue-400">calendar_month</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-8 space-y-8">
+<!-- Header & Month Selector -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight">Relatório de Clínica</h2>
+<p class="text-on-surface-variant font-medium">Visão geral do desempenho e métricas de saúde financeira.</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-lowest p-2 rounded-xl shadow-sm">
+<button class="p-2 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-outline">chevron_left</span>
+</button>
+<div class="px-4 py-1 flex flex-col items-center">
+<span class="text-[10px] font-bold uppercase tracking-widest text-outline">Período</span>
+<span class="text-primary font-bold">Outubro 2023</span>
+</div>
+<button class="p-2 rounded-lg hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- KPI Cards Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Total Revenue -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-primary">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-primary-fixed text-primary rounded-lg" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="text-secondary font-bold text-sm">+12.5%</span>
+</div>
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-wider">Faturamento Total</p>
+<h3 class="text-2xl font-extrabold mt-1">R$ 142.850,00</h3>
+</div>
+<!-- New Patients -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-secondary-container text-on-secondary-container rounded-lg" style="font-variation-settings: 'FILL' 1;">person_add</span>
+<span class="text-secondary font-bold text-sm">+4</span>
+</div>
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-wider">Novos Pacientes</p>
+<h3 class="text-2xl font-extrabold mt-1">48</h3>
+</div>
+<!-- Return Rate -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-lg" style="font-variation-settings: 'FILL' 1;">cached</span>
+<span class="text-error font-bold text-sm">-2.1%</span>
+</div>
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-wider">Taxa de Retorno</p>
+<h3 class="text-2xl font-extrabold mt-1">64%</h3>
+</div>
+<!-- Ticket Médio -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-primary-fixed text-primary rounded-lg" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-secondary font-bold text-sm">+R$ 45</span>
+</div>
+<p class="text-on-surface-variant text-xs font-bold uppercase tracking-wider">Ticket Médio</p>
+<h3 class="text-2xl font-extrabold mt-1">R$ 2.976,00</h3>
+</div>
+</section>
+<!-- Main Content Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+<!-- Revenue Growth Chart Mock -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-xl shadow-sm space-y-6">
+<div class="flex justify-between items-center">
+<h3 class="text-xl font-bold">Evolução de Receita Diária</h3>
+<div class="flex gap-2">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-primary text-xs font-bold">Outubro</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low text-outline text-xs font-bold">Setembro</span>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-2 px-2">
+<div class="w-full bg-primary-container opacity-20 rounded-t-lg h-[40%]"></div>
+<div class="w-full bg-primary-container opacity-30 rounded-t-lg h-[55%]"></div>
+<div class="w-full bg-primary-container opacity-40 rounded-t-lg h-[45%]"></div>
+<div class="w-full bg-primary-container opacity-50 rounded-t-lg h-[70%]"></div>
+<div class="w-full bg-primary-container opacity-60 rounded-t-lg h-[85%]"></div>
+<div class="w-full bg-primary opacity-80 rounded-t-lg h-[60%]"></div>
+<div class="w-full bg-primary rounded-t-lg h-[95%]"></div>
+<div class="w-full bg-primary-container opacity-20 rounded-t-lg h-[40%]"></div>
+<div class="w-full bg-primary-container opacity-30 rounded-t-lg h-[55%]"></div>
+<div class="w-full bg-primary-container opacity-40 rounded-t-lg h-[45%]"></div>
+<div class="w-full bg-primary-container opacity-50 rounded-t-lg h-[70%]"></div>
+<div class="w-full bg-primary-container opacity-60 rounded-t-lg h-[85%]"></div>
+</div>
+<div class="flex justify-between text-[10px] text-outline font-bold uppercase tracking-widest pt-2 border-t border-surface-container-low">
+<span>Semana 01</span>
+<span>Semana 02</span>
+<span>Semana 03</span>
+<span>Semana 04</span>
+</div>
+</div>
+<!-- Patient Origin Donut Chart Mock -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm space-y-6">
+<h3 class="text-xl font-bold">Origem de Novos Pacientes</h3>
+<div class="relative flex justify-center py-8">
+<svg class="w-48 h-48 transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#005d90" stroke-dasharray="100 151" stroke-dashoffset="0" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#006875" stroke-dasharray="80 171" stroke-dashoffset="-100" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#83d3e1" stroke-dasharray="71 180" stroke-dashoffset="-180" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-extrabold text-primary">48</span>
+<span class="text-[10px] font-bold text-outline uppercase tracking-widest">Total</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="font-medium">Indicação</span>
+</div>
+<span class="font-bold">45%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+<span class="font-medium">Google Ads</span>
+</div>
+<span class="font-bold">35%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary-fixed-dim"></div>
+<span class="font-medium">Redes Sociais</span>
+</div>
+<span class="font-bold">20%</span>
+</div>
+</div>
+</div>
+<!-- Most Performed Procedures -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold">Procedimentos Mais Realizados</h3>
+<button class="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+                        Ver Lista Completa
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[10px] font-bold text-outline uppercase tracking-widest border-b border-surface-container-low">
+<th class="pb-4 font-bold">Procedimento</th>
+<th class="pb-4 font-bold">Qtd.</th>
+<th class="pb-4 font-bold">Crescimento</th>
+<th class="pb-4 text-right font-bold">Receita</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<tr>
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">cleaning_services</span>
+</div>
+<span class="font-bold text-on-surface">Limpeza e Profilaxia</span>
+</div>
+</td>
+<td class="py-4 font-medium">84</td>
+<td class="py-4">
+<span class="text-secondary text-xs font-bold bg-secondary-container/30 px-2 py-1 rounded-full">+12%</span>
+</td>
+<td class="py-4 text-right font-bold">R$ 21.000</td>
+</tr>
+<tr>
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">auto_fix_high</span>
+</div>
+<span class="font-bold text-on-surface">Clareamento Dental</span>
+</div>
+</td>
+<td class="py-4 font-medium">32</td>
+<td class="py-4">
+<span class="text-secondary text-xs font-bold bg-secondary-container/30 px-2 py-1 rounded-full">+5%</span>
+</td>
+<td class="py-4 text-right font-bold">R$ 38.400</td>
+</tr>
+<tr>
+<td class="py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-lg">health_and_safety</span>
+</div>
+<span class="font-bold text-on-surface">Restauração</span>
+</div>
+</td>
+<td class="py-4 font-medium">45</td>
+<td class="py-4">
+<span class="text-error text-xs font-bold bg-error-container/30 px-2 py-1 rounded-full">-3%</span>
+</td>
+<td class="py-4 text-right font-bold">R$ 15.750</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Export Actions Card -->
+<div class="bg-primary bg-gradient-to-br from-primary to-primary-container p-8 rounded-xl shadow-lg text-on-primary space-y-6">
+<div class="space-y-2">
+<h3 class="text-xl font-bold">Gerar Documentos</h3>
+<p class="text-on-primary-container text-sm opacity-90">Compartilhe os resultados de Outubro com seus sócios ou equipe.</p>
+</div>
+<div class="flex flex-col gap-3">
+<button class="flex items-center justify-center gap-3 bg-white text-primary px-6 py-3 rounded-xl font-bold shadow-md hover:scale-95 transition-all">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+                        Exportar Relatório PDF
+                    </button>
+<button class="flex items-center justify-center gap-3 bg-primary-container text-on-primary px-6 py-3 rounded-xl font-bold border border-white/20 hover:scale-95 transition-all">
+<span class="material-symbols-outlined">print</span>
+                        Imprimir Documento
+                    </button>
+</div>
+<div class="pt-4 border-t border-white/10">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full border-2 border-white" data-alt="portrait of a professional male dentist smiling in a modern bright clinical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAePno7o4dFCgx7VSyH2iaSrueGJUYw2CEwHxyZM_cmXL6JAPvTzS9gIRsZUYrZAeeDD_Ns3Z6mnIp_uM4RQucmkiteLFsoSycVrMEXTecqs5iFEo2ZAlNnahx5Gk1NW-KBAkQzL5UHKBrX6WTZHqOc69atm63cZUG1cU6iZda0_IaBPZJs8TqRhr7533BalEbkaiI4BgsQWbjA7jVg__mVfgNuZ2LJFEGQ2w29YlYOcwglhL4vSFEsIsPcb9CM72L1rfpzD3xn7fTb"/>
+<div>
+<p class="text-xs font-bold uppercase tracking-widest opacity-70">Responsável</p>
+<p class="text-sm font-bold">Dr. Ricardo Silveira</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 backdrop-blur-2xl bg-white/90 dark:bg-slate-950/90 shadow-[0_-10px_40px_rgba(0,0,0,0.04)] rounded-t-[2.5rem] md:hidden">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-[#0077b6] dark:hover:text-blue-300 transition-all">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider mt-1">Início</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-[#0077b6] dark:hover:text-blue-300 transition-all">
+<span class="material-symbols-outlined">event_note</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider mt-1">Agenda</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-[#0077b6] dark:hover:text-blue-300 transition-all">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider mt-1">Pacientes</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#0077b6] text-white rounded-full px-6 py-2 transition-all scale-90">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider">Relatórios</span>
+</div>
+</nav>
+</body></html>

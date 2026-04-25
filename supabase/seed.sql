@@ -16,11 +16,11 @@ VALUES
 ON CONFLICT DO NOTHING;
 
 -- 3. Inserir Pacientes
-INSERT INTO public.pacientes (id, clinica_id, nome, email, telefone, idade, tipo_sanguineo, endereco, ultima_visita)
+INSERT INTO public.pacientes (id, clinica_id, nome, email, telefone, idade, data_nascimento, tipo_sanguineo, endereco, ultima_visita)
 VALUES 
-('a1b2c3d4-e5f6-4a5b-bc6d-7e8f9a10b11c', 'd290f1ee-6c54-4b01-90e6-d701748f0851', 'Eleanor Vance', 'e.vance@clinic.com', '+1 (555) 012-3456', 28, 'O+', 'Rua Estética, 42, NY', NOW() - INTERVAL '12 days'),
-('b2c3d4e5-f6a7-4b6c-cd7e-8f9a10b11c12', 'd290f1ee-6c54-4b01-90e6-d701748f0851', 'Julian Smith', 'j.smith@email.com', '+55 (11) 98765-4321', 34, 'A+', 'Av. Paulista, 1000, SP', NOW() - INTERVAL '5 days'),
-('c3d4e5f6-a7b8-4c9d-de0f-1a2b3c4d5e6f', 'd290f1ee-6c54-4b01-90e6-d701748f0851', 'Marina Silva', 'marina.s@site.com', '+55 (21) 99999-8888', 22, 'AB-', 'Rua das Flores, 123, RJ', NOW() - INTERVAL '20 days')
+('a1b2c3d4-e5f6-4a5b-bc6d-7e8f9a10b11c', 'd290f1ee-6c54-4b01-90e6-d701748f0851', 'Eleanor Vance', 'e.vance@clinic.com', '(11) 91234-5678', 28, '1998-04-18', 'O+', 'Rua Estética, 42, NY', NOW() - INTERVAL '12 days'),
+('b2c3d4e5-f6a7-4b6c-cd7e-8f9a10b11c12', 'd290f1ee-6c54-4b01-90e6-d701748f0851', 'Julian Smith', 'j.smith@email.com', '(11) 98765-4321', 34, '1992-04-18', 'A+', 'Av. Paulista, 1000, SP', NOW() - INTERVAL '5 days'),
+('c3d4e5f6-a7b8-4c9d-de0f-1a2b3c4d5e6f', 'd290f1ee-6c54-4b01-90e6-d701748f0851', 'Marina Silva', 'marina.s@site.com', '(21) 99999-8888', 22, '2004-04-18', 'AB-', 'Rua das Flores, 123, RJ', NOW() - INTERVAL '20 days')
 ON CONFLICT DO NOTHING;
 
 -- 4. Inserir Histórico Clínico

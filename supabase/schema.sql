@@ -46,6 +46,7 @@ CREATE TABLE IF NOT EXISTS public.pacientes (
     email TEXT,
     telefone TEXT,
     idade INTEGER,
+    data_nascimento DATE,
     tipo_sanguineo TEXT,
     endereco TEXT,
     ultima_visita TIMESTAMPTZ,

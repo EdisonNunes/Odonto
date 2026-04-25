@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-container": "#016d7a",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#004f59",
+                    "on-background": "#181c20",
+                    "primary": "#005d90",
+                    "on-primary-container": "#f3f7ff",
+                    "surface-bright": "#f7f9ff",
+                    "secondary": "#006875",
+                    "surface-container-high": "#e6e8ee",
+                    "tertiary-fixed-dim": "#ffb877",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#83d3e1",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#9feffe",
+                    "on-secondary-fixed": "#001f24",
+                    "background": "#f7f9ff",
+                    "tertiary-fixed": "#ffdcc0",
+                    "primary-fixed": "#cde5ff",
+                    "inverse-on-surface": "#eef1f6",
+                    "tertiary-container": "#a95f00",
+                    "surface-container": "#ebeef4",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f7f9ff",
+                    "outline-variant": "#bfc7d1",
+                    "outline": "#707881",
+                    "on-primary-fixed-variant": "#004b74",
+                    "inverse-primary": "#94ccff",
+                    "on-surface": "#181c20",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#94ccff",
+                    "on-tertiary-container": "#fff6f1",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#001d32",
+                    "inverse-surface": "#2d3135",
+                    "on-surface-variant": "#404850",
+                    "surface-container-highest": "#e0e2e8",
+                    "tertiary": "#864a00",
+                    "surface-tint": "#006399",
+                    "primary-container": "#0077b6",
+                    "surface-variant": "#e0e2e8",
+                    "on-tertiary-fixed-variant": "#6c3a00",
+                    "on-tertiary-fixed": "#2e1600",
+                    "surface-dim": "#d7dae0",
+                    "secondary-container": "#9cecfb",
+                    "surface-container-low": "#f1f4f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            backdrop-filter: blur(24px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#f1f4f9] w-full top-0 sticky z-50 flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="text-[#005d90] hover:bg-[#e6e8ee] p-2 rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-extrabold tracking-tighter text-[#005d90]">Nova Movimentação</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden">
+<img alt="Clinic Administrator Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a professional dental administrator in a clean modern clinic setting with soft clinical lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKKcqZ-1lsuITRqPsksA4329c9nqw0VJZ0_FEd1EWprC3UiJ_G5JSRg3HETarWhe5wbQpjv1dnyi8Cf7FULMl7iPshRwYU7cusRAUEtjAKB4XtOYljBO4LEyJS8xUbgkEY5Zwaoy_-SiUGkqCkcEFGeJoBLxTNyRfHBhY9xxlQlmpG6KA6qyvM8TjpxsDnmhXsMASoUAvIXADqVQTnzuM-jB6Ny6F1evIathT_AXQANFt72ibA-0Dj8JcqVtWJTMKGKafMCK9KDONK"/>
+</div>
+</header>
+<main class="px-5 mt-6 space-y-6">
+<!-- Toggle Switch: Entrance/Exit -->
+<section class="flex p-1 bg-surface-container-highest rounded-xl w-full">
+<button class="flex-1 py-3 px-4 rounded-xl flex items-center justify-center gap-2 bg-secondary text-on-secondary shadow-sm transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-bold text-sm uppercase tracking-wider">Entrada</span>
+</button>
+<button class="flex-1 py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">remove_circle</span>
+<span class="font-bold text-sm uppercase tracking-wider">Saída</span>
+</button>
+</section>
+<!-- Main Form Glass Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm space-y-6">
+<!-- Material Selection -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-on-surface-variant tracking-wider uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">inventory_2</span>
+                    Material
+                </label>
+<div class="relative">
+<input class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-4 focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline transition-all" placeholder="Pesquisar material..." type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Quantity -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-on-surface-variant tracking-wider uppercase">Quantidade</label>
+<input class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-4 focus:ring-2 focus:ring-primary/20 text-on-surface transition-all" type="number" value="1"/>
+</div>
+<!-- Batch -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-on-surface-variant tracking-wider uppercase">Lote</label>
+<input class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-4 focus:ring-2 focus:ring-primary/20 text-on-surface transition-all" placeholder="Ex: 2024AB" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Expiration -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-on-surface-variant tracking-wider uppercase">Data de Validade</label>
+<div class="relative">
+<input class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-4 focus:ring-2 focus:ring-primary/20 text-on-surface transition-all" type="date"/>
+</div>
+</div>
+<!-- Reason -->
+<div class="space-y-2">
+<label class="text-[11px] font-bold text-on-surface-variant tracking-wider uppercase">Motivo da Movimentação</label>
+<select class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-4 focus:ring-2 focus:ring-primary/20 text-on-surface appearance-none transition-all">
+<option value="compra">Compra / Reposição</option>
+<option value="uso">Uso em Procedimento</option>
+<option value="perda">Perda / Avaria</option>
+<option value="doacao">Doação / Transferência</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Projected Summary Section (Bento Style) -->
+<section class="grid grid-cols-1 gap-4">
+<div class="bg-primary-container/10 p-6 rounded-xl space-y-4">
+<div class="flex justify-between items-center">
+<h3 class="text-primary font-bold">Resumo Projetado</h3>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="flex items-end justify-between border-b border-primary/10 pb-4">
+<div>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Estoque Atual</p>
+<p class="text-2xl font-bold text-on-surface">42 <span class="text-sm font-medium text-outline-variant">unid.</span></p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Movimentação</p>
+<p class="text-2xl font-bold text-secondary">+10</p>
+</div>
+</div>
+<div class="pt-2">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Novo Saldo Disponível</p>
+<div class="flex items-center gap-3">
+<p class="text-4xl font-extrabold text-primary tracking-tighter">52</p>
+<div class="bg-secondary/10 px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+<span class="text-xs font-bold text-secondary">+23%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Action -->
+<div class="fixed bottom-24 left-0 w-full px-5 pointer-events-none">
+<button class="pointer-events-auto w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-5 rounded-xl font-bold shadow-xl shadow-primary/20 flex items-center justify-center gap-3 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">check_circle</span>
+                Confirmar Movimentação
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-6 bg-white/80 dark:bg-[#181c20]/80 backdrop-blur-xl z-50 rounded-t-[24px] shadow-[0_-8px_32px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center bg-[#0077b6]/10 text-[#005d90] rounded-2xl px-5 py-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#41484d] px-5 py-2 hover:bg-[#f1f4f9] transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase mt-1">Suppliers</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#41484d] px-5 py-2 hover:bg-[#f1f4f9] transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase mt-1">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#41484d] px-5 py-2 hover:bg-[#f1f4f9] transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wider uppercase mt-1">Alerts</span>
+</a>
+</nav>
+</body></html>

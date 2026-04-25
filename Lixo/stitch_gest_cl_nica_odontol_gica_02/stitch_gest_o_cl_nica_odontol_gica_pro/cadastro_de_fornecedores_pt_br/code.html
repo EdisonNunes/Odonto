@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gerenciamento de Fornecedores - Clinical Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e0e2e8",
+                        "secondary-fixed": "#9feffe",
+                        "primary-fixed": "#cde5ff",
+                        "outline-variant": "#bfc7d1",
+                        "surface": "#f7f9ff",
+                        "background": "#f7f9ff",
+                        "inverse-on-surface": "#eef1f6",
+                        "on-secondary-container": "#016d7a",
+                        "on-secondary-fixed-variant": "#004f59",
+                        "on-surface-variant": "#404850",
+                        "on-surface": "#181c20",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#6c3a00",
+                        "tertiary-fixed": "#ffdcc0",
+                        "inverse-surface": "#2d3135",
+                        "surface-container-highest": "#e0e2e8",
+                        "surface-container": "#ebeef4",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#181c20",
+                        "on-tertiary-fixed": "#2e1600",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#94ccff",
+                        "on-primary-fixed": "#001d32",
+                        "surface-tint": "#006399",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7f9ff",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#9cecfb",
+                        "tertiary": "#864a00",
+                        "surface-dim": "#d7dae0",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb877",
+                        "outline": "#707881",
+                        "primary-container": "#0077b6",
+                        "on-primary-fixed-variant": "#004b74",
+                        "primary": "#005d90",
+                        "primary-fixed-dim": "#94ccff",
+                        "surface-container-high": "#e6e8ee",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f1f4f9",
+                        "secondary-fixed-dim": "#83d3e1",
+                        "on-secondary-fixed": "#001f24",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006875",
+                        "on-primary-container": "#f3f7ff",
+                        "tertiary-container": "#a95f00",
+                        "on-tertiary-container": "#fff6f1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24 md:pb-0 md:pl-72">
+<!-- NavigationDrawer (Side Navigation for Desktop) -->
+<aside class="fixed left-0 top-0 h-full z-40 hidden md:flex flex-col bg-[#e6e8ee] dark:bg-slate-800 rounded-r-3xl h-full w-72 shadow-2xl shadow-slate-900/5">
+<div class="flex flex-col items-start px-8 pt-10 pb-6">
+<div class="w-12 h-12 rounded-full overflow-hidden mb-4 bg-surface-container-highest">
+<img alt="Admin Portrait" data-alt="Close up portrait of a professional healthcare administrator in a clean office setting, soft professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKaa8R_Rola9IMW1K96fgreglP-3Ph8nnbUmmtO67ZTA_tPBkbv5w_hYxSwzRwaXV3gDGbNtaKBYiN4uJ-hA_a1oh9KkUPcznsbRAdQT3JCw3_xVYONMPwv5rZfRdI8nrwpEeJdmDC1gNcn75OiL4GTmkO4PCdyMhl2Yi75mGquUB1KZGXgMVPCyIF4-nE04ybS1ePwpYb3351557ihYKzKNx9CD-jKN4ohecs9rZOtgxHa_b903D4q7Y2isRe4OZF5btwg2GqpGog"/>
+</div>
+<h3 class="font-['Manrope'] font-extrabold text-[#005d90] text-xl">Clinical Curator</h3>
+<p class="font-['Inter'] font-medium text-sm tracking-wide uppercase text-slate-500">Supply Management</p>
+</div>
+<nav class="flex-1 mt-6">
+<a class="text-[#181c20] dark:text-slate-200 px-4 py-3 mx-2 flex items-center gap-4 hover:bg-white/40 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] font-medium text-sm tracking-wide uppercase">Dashboard</span>
+</a>
+<a class="text-[#181c20] dark:text-slate-200 px-4 py-3 mx-2 flex items-center gap-4 hover:bg-white/40 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] font-medium text-sm tracking-wide uppercase">Patients</span>
+</a>
+<a class="text-[#181c20] dark:text-slate-200 px-4 py-3 mx-2 flex items-center gap-4 hover:bg-white/40 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-['Inter'] font-medium text-sm tracking-wide uppercase">Inventory</span>
+</a>
+<a class="bg-[#0077b6] text-white rounded-full px-4 py-3 mx-2 flex items-center gap-4 shadow-lg shadow-primary/20" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-['Inter'] font-medium text-sm tracking-wide uppercase">Suppliers</span>
+</a>
+<a class="text-[#181c20] dark:text-slate-200 px-4 py-3 mx-2 flex items-center gap-4 hover:bg-white/40 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] font-medium text-sm tracking-wide uppercase">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- TopAppBar -->
+<header class="bg-[#f1f4f9] dark:bg-slate-900 w-full pt-6 pb-4 flex justify-between items-center px-6 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="md:hidden p-2 hover:bg-slate-200/50 rounded-full transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-['Manrope'] font-bold text-3xl tracking-tight text-[#181c20] dark:text-slate-100">Fornecedores</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm">
+<img alt="Clinic Administrator Profile" data-alt="Circular avatar of a focused medical administrator, bright studio lighting, soft blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdy_tSrdhbiJguLHfAg7WLT3i52mphGoHbSU7Z_B0Bll8Te3MXfESSgOzKgBmUoEA1lz7_wcnRQF6Oj86cVmXtlj65hZQN1PSoRfIGZBaORRmGEYvIyAefFiFfnkxoGOfs0QHJTnd9L2Fn8mpxYJMPFTeLMfGML0pLLLbeiiYr-0o4_uR6wokznXRpmOjX-SMnQUmHy2gMv_zd88PdKAK7qeVBoPq7_mVC4xko78R5xV_kMlghBA_ZcjwSX4JrVQgdZeWvmTAmTJGY"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-screen-2xl mx-auto px-6 py-8">
+<!-- Action Header Section -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+<div class="relative flex-1 max-w-2xl">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-highest border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-slate-400 font-body" placeholder="Buscar fornecedores por nome ou categoria..." type="text"/>
+</div>
+<button class="flex items-center justify-center gap-2 bg-primary text-white px-8 py-4 rounded-xl font-headline font-bold text-lg hover:brightness-110 active:scale-95 transition-all shadow-xl shadow-primary/20">
+<span class="material-symbols-outlined">add_circle</span>
+                Novo Fornecedor
+            </button>
+</div>
+<!-- Asymmetric Bento-style Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Main List Area -->
+<div class="lg:col-span-8 flex flex-col gap-4">
+<!-- Supplier Cards -->
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 hover:shadow-lg transition-shadow">
+<div class="flex items-center gap-5 w-full md:w-auto">
+<div class="w-14 h-14 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-xl text-on-surface">MedTech Cirúrgicos</h4>
+<p class="text-slate-500 font-body text-sm">Suprimentos Cirúrgicos</p>
+</div>
+</div>
+<div class="flex-1 hidden md:block">
+<p class="text-xs font-label uppercase tracking-widest text-slate-400 mb-1">Contato Direto</p>
+<p class="font-body text-on-surface">contato@medtech.com.br</p>
+</div>
+<div class="flex items-center gap-6 w-full md:w-auto justify-between md:justify-end">
+<span class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold uppercase tracking-wider">Ativo</span>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-slate-400">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 hover:shadow-lg transition-shadow">
+<div class="flex items-center gap-5 w-full md:w-auto">
+<div class="w-14 h-14 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">print</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-xl text-on-surface">Papelaria Central</h4>
+<p class="text-slate-500 font-body text-sm">Material de Escritório</p>
+</div>
+</div>
+<div class="flex-1 hidden md:block">
+<p class="text-xs font-label uppercase tracking-widest text-slate-400 mb-1">Contato Direto</p>
+<p class="font-body text-on-surface">(11) 4002-8922</p>
+</div>
+<div class="flex items-center gap-6 w-full md:w-auto justify-between md:justify-end">
+<span class="px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant text-xs font-bold uppercase tracking-wider">Inativo</span>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-slate-400">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 hover:shadow-lg transition-shadow">
+<div class="flex items-center gap-5 w-full md:w-auto">
+<div class="w-14 h-14 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">biotech</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-xl text-on-surface">BioLab S.A.</h4>
+<p class="text-slate-500 font-body text-sm">Laboratorial e Diagnóstico</p>
+</div>
+</div>
+<div class="flex-1 hidden md:block">
+<p class="text-xs font-label uppercase tracking-widest text-slate-400 mb-1">Contato Direto</p>
+<p class="font-body text-on-surface">vendas@biolab.com.br</p>
+</div>
+<div class="flex items-center gap-6 w-full md:w-auto justify-between md:justify-end">
+<span class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold uppercase tracking-wider">Ativo</span>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors text-slate-400">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Form Sidebar (Desktop Only / Sticky) -->
+<div class="lg:col-span-4 h-fit sticky top-6">
+<div class="bg-white/80 backdrop-blur-xl rounded-[2rem] p-8 border-none shadow-2xl shadow-slate-900/5">
+<h2 class="font-headline font-extrabold text-2xl text-on-surface mb-6">Cadastro Rápido</h2>
+<form class="space-y-5">
+<div>
+<label class="block text-xs font-label uppercase tracking-widest text-slate-400 mb-2">Nome da Empresa</label>
+<input class="w-full p-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-on-surface font-body" placeholder="Ex: MedCorp" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-label uppercase tracking-widest text-slate-400 mb-2">Contato</label>
+<input class="w-full p-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-on-surface font-body" placeholder="Nome" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-label uppercase tracking-widest text-slate-400 mb-2">Telefone</label>
+<input class="w-full p-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-on-surface font-body" placeholder="(00) 0000-0000" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-label uppercase tracking-widest text-slate-400 mb-2">E-mail</label>
+<input class="w-full p-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-on-surface font-body" placeholder="contato@empresa.com" type="email"/>
+</div>
+<div>
+<label class="block text-xs font-label uppercase tracking-widest text-slate-400 mb-2">Categoria</label>
+<select class="w-full p-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-on-surface font-body appearance-none">
+<option>Selecione uma categoria</option>
+<option>Suprimentos Cirúrgicos</option>
+<option>Material de Escritório</option>
+<option>Medicamentos</option>
+<option>Equipamentos</option>
+</select>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-headline font-bold text-lg hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary/10 mt-4" type="button">
+                            Salvar Fornecedor
+                        </button>
+</form>
+</div>
+<!-- Promotional/Decorative Content -->
+<div class="mt-8 rounded-3xl overflow-hidden relative group">
+<img alt="Supply Chain" class="w-full h-40 object-cover" data-alt="Clean warehouse with organized medical supply boxes, soft bright lighting, blue and white color scheme" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaMwaFdYQzqUw0uD1zM8fEea2g2CvtEKunxw5clXwhOeLG824aD2oqAZXhIxXzChbaek8f1spHFg0F5ccifH2QUUqdurpoEfupUn1c1MjVQ1QoErfG3JAUhHvUfSB-7jqI36602eYsgQJcYCtZN_rk55u4ZXaiA96vYlCUg_w-pQNykd16XQPbjTzWvyrUm9dzOccgAyRodVCD3SiJf15tVI7TeNjXohCM3zsZVfGXYhLzl1xZDE875V7s1dSnfgH1LtddkkX0LG92"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent p-6 flex flex-col justify-end">
+<p class="text-white font-headline font-bold">Gestão de Estoque</p>
+<p class="text-white/80 text-sm">Integre seus pedidos diretamente com o inventário.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 md:hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)] rounded-t-[2rem]">
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#0077b6] transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Inter'] font-semibold text-[10px] tracking-widest">Início</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#0077b6] transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-['Inter'] font-semibold text-[10px] tracking-widest">Agenda</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#0077b6] transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] font-semibold text-[10px] tracking-widest">Pacientes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-[#0077b6] transition-all" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-['Inter'] font-semibold text-[10px] tracking-widest">Financeiro</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#0077b6] text-white rounded-2xl w-16 h-12 scale-110" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-['Inter'] font-semibold text-[8px] tracking-widest uppercase">Fornecedores</span>
+</a>
+</nav>
+</body></html>

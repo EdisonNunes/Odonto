@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#f3f7ff",
+                    "inverse-primary": "#94ccff",
+                    "primary": "#005d90",
+                    "on-secondary-fixed-variant": "#004f59",
+                    "surface-container-highest": "#e0e2e8",
+                    "on-tertiary-fixed": "#2e1600",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#bfc7d1",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#cde5ff",
+                    "on-surface": "#181c20",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#001f24",
+                    "primary-container": "#0077b6",
+                    "on-tertiary-container": "#fff6f1",
+                    "on-background": "#181c20",
+                    "surface-variant": "#e0e2e8",
+                    "on-secondary-container": "#016d7a",
+                    "secondary-fixed-dim": "#83d3e1",
+                    "secondary-container": "#9cecfb",
+                    "surface-container-low": "#f1f4f9",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#ebeef4",
+                    "surface": "#f7f9ff",
+                    "surface-dim": "#d7dae0",
+                    "tertiary": "#864a00",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#001d32",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#006875",
+                    "surface-container-high": "#e6e8ee",
+                    "secondary-fixed": "#9feffe",
+                    "tertiary-container": "#a95f00",
+                    "on-primary-fixed-variant": "#004b74",
+                    "tertiary-fixed-dim": "#ffb877",
+                    "on-surface-variant": "#404850",
+                    "on-tertiary-fixed-variant": "#6c3a00",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#f7f9ff",
+                    "background": "#f7f9ff",
+                    "surface-tint": "#006399",
+                    "tertiary-fixed": "#ffdcc0",
+                    "outline": "#707881",
+                    "primary-fixed-dim": "#94ccff",
+                    "inverse-surface": "#2d3135",
+                    "inverse-on-surface": "#eef1f6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-slate-100/80 dark:bg-slate-900/80 backdrop-blur-xl transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-primary-fixed">
+<img alt="Clinic Administrator Profile" class="w-full h-full object-cover" data-alt="Professional portrait of a male dentist in a clean clinic setting with soft clinical lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmFPA33x6G9EoJcwg1uPgalc8Po9vd3Efi5nBHQ6rLXuUv9BUji1djDSJrukUgVx9Bt8YLl8MWdLgxepOLpZ-FHMkf18YAG7yN4Mkbz4WxP9NHDC_UUCfmKR-CPjCYJa1-nrEUKFfWHKUISC1nb2q6GKFXuqDuA9APCPVe6wRmD0yrvBF_NNj96VjPO7aC8VyxYf4i7HUvDICoKA0lULxJrJOKs7dVWqi3T43VLNzOpMJy63v1Gpe3CsQfkJkim9VZGTUTqHdxHzRd"/>
+</div>
+<span class="font-['Manrope'] font-extrabold text-sky-900 dark:text-sky-100 text-xl tracking-tight">Clinical Curator</span>
+</div>
+<button class="text-slate-500 dark:text-slate-400 hover:bg-sky-50 dark:hover:bg-sky-900/30 p-2 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-20 px-6 space-y-8">
+<!-- Welcome Message -->
+<section class="space-y-1">
+<p class="text-on-surface-variant font-label text-xs tracking-wider uppercase">Painel Administrativo</p>
+<h1 class="text-2xl font-extrabold text-on-surface tracking-tight">Bem-vindo de volta, Dr. Ricardo</h1>
+</section>
+<!-- KPI Summary Carousel -->
+<section class="relative -mx-6">
+<div class="flex overflow-x-auto gap-4 px-6 hide-scrollbar">
+<!-- Revenue Card -->
+<div class="min-w-[200px] bg-surface-container-lowest p-5 rounded-xl border-none shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="payments">payments</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest">Receita Mensal</span>
+</div>
+<div class="space-y-0.5">
+<p class="text-xl font-bold font-headline">R$ 142.850,00</p>
+<p class="text-[11px] text-secondary font-medium">+12.5% vs mês anterior</p>
+</div>
+</div>
+<!-- New Patients Card -->
+<div class="min-w-[160px] bg-surface-container-lowest p-5 rounded-xl border-none shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-xl" data-icon="person_add">person_add</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest">Novos</span>
+</div>
+<div class="space-y-0.5">
+<p class="text-xl font-bold font-headline">48</p>
+<p class="text-[11px] text-secondary font-medium">Meta: 50</p>
+</div>
+</div>
+<!-- Return Rate Card -->
+<div class="min-w-[160px] bg-surface-container-lowest p-5 rounded-xl border-none shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-xl" data-icon="cached">cached</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest">Retorno</span>
+</div>
+<div class="space-y-0.5">
+<p class="text-xl font-bold font-headline">64%</p>
+<p class="text-[11px] text-tertiary font-medium">Estável</p>
+</div>
+</div>
+<!-- Today's Appointments -->
+<div class="min-w-[160px] bg-surface-container-lowest p-5 rounded-xl border-none shadow-sm flex flex-col gap-3">
+<div class="flex items-center gap-2 text-primary-container">
+<span class="material-symbols-outlined text-xl" data-icon="calendar_today">calendar_today</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest">Hoje</span>
+</div>
+<div class="space-y-0.5">
+<p class="text-xl font-bold font-headline">12</p>
+<p class="text-[11px] text-on-surface-variant">Próximo: 14:00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Monthly Cash Flow Chart -->
+<section class="bg-surface-container-lowest p-6 rounded-xl space-y-6">
+<div class="flex justify-between items-end">
+<h2 class="text-lg font-bold tracking-tight">Fluxo de Caixa</h2>
+<span class="text-xs text-on-surface-variant font-medium">Julho 2023</span>
+</div>
+<div class="h-40 flex items-end justify-between gap-2 px-2">
+<!-- Bar 1 -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full flex flex-col justify-end gap-1 h-32">
+<div class="w-full bg-primary-container rounded-t-full" style="height: 85%;"></div>
+<div class="w-full bg-surface-container-highest rounded-b-full" style="height: 15%;"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">SEM 1</span>
+</div>
+<!-- Bar 2 -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full flex flex-col justify-end gap-1 h-32">
+<div class="w-full bg-primary-container rounded-t-full" style="height: 60%;"></div>
+<div class="w-full bg-surface-container-highest rounded-b-full" style="height: 40%;"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">SEM 2</span>
+</div>
+<!-- Bar 3 -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full flex flex-col justify-end gap-1 h-32">
+<div class="w-full bg-primary-container rounded-t-full" style="height: 95%;"></div>
+<div class="w-full bg-surface-container-highest rounded-b-full" style="height: 35%;"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">SEM 3</span>
+</div>
+<!-- Bar 4 -->
+<div class="flex flex-col items-center gap-2 flex-1">
+<div class="w-full flex flex-col justify-end gap-1 h-32">
+<div class="w-full bg-primary-container rounded-t-full" style="height: 75%;"></div>
+<div class="w-full bg-surface-container-highest rounded-b-full" style="height: 25%;"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">SEM 4</span>
+</div>
+</div>
+<div class="flex gap-6 pt-4 border-t border-surface-container-low">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<span class="text-xs font-medium">Receita</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+<span class="text-xs font-medium">Despesa</span>
+</div>
+</div>
+</section>
+<!-- Stock Alerts & Agenda Grid -->
+<div class="grid grid-cols-1 gap-6">
+<!-- Stock Alerts -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="text-lg font-bold tracking-tight">Alertas de Estoque</h2>
+<span class="text-xs text-primary font-bold">Ver Tudo</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 bg-error-container/20 rounded-xl">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-error-container rounded-full text-error">
+<span class="material-symbols-outlined text-lg" data-icon="inventory_2">inventory_2</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Luvas G</p>
+<p class="text-xs text-on-surface-variant">Crítico: Abaixo do mínimo</p>
+</div>
+</div>
+<span class="text-sm font-bold text-error">10 un.</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-tertiary-container/10 rounded-xl">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-tertiary-container/20 rounded-full text-tertiary">
+<span class="material-symbols-outlined text-lg" data-icon="medical_services">medical_services</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Resina A1</p>
+<p class="text-xs text-on-surface-variant">Atenção: Pedido sugerido</p>
+</div>
+</div>
+<span class="text-sm font-bold text-tertiary">2 un.</span>
+</div>
+</div>
+</section>
+<!-- Today's Agenda -->
+<section class="space-y-4">
+<div class="flex justify-between items-center">
+<h2 class="text-lg font-bold tracking-tight">Agenda de Hoje</h2>
+<span class="text-xs text-primary font-bold">Agenda Completa</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl divide-y divide-surface-container-low overflow-hidden shadow-sm">
+<!-- Patient 1 -->
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="text-center min-w-[48px]">
+<p class="text-xs font-bold text-primary">14:00</p>
+<p class="text-[10px] text-on-surface-variant font-medium">60 min</p>
+</div>
+<div class="h-8 w-px bg-surface-container-high"></div>
+<div>
+<p class="font-semibold text-sm">João Silva</p>
+<p class="text-xs text-on-surface-variant">Canal - Dente 24</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Patient 2 -->
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="text-center min-w-[48px]">
+<p class="text-xs font-bold text-primary">15:30</p>
+<p class="text-[10px] text-on-surface-variant font-medium">30 min</p>
+</div>
+<div class="h-8 w-px bg-surface-container-high"></div>
+<div>
+<p class="font-semibold text-sm">Maria Oliveira</p>
+<p class="text-xs text-on-surface-variant">Limpeza Periódica</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300" data-icon="chevron_right">chevron_right</span>
+</div>
+<!-- Patient 3 -->
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="text-center min-w-[48px]">
+<p class="text-xs font-bold text-primary">16:30</p>
+<p class="text-[10px] text-on-surface-variant font-medium">45 min</p>
+</div>
+<div class="h-8 w-px bg-surface-container-high"></div>
+<div>
+<p class="font-semibold text-sm">Carlos Mendes</p>
+<p class="text-xs text-on-surface-variant">Avaliação Ortodôntica</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-6 h-20 bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl shadow-[0_-8px_32px_rgba(24,28,32,0.06)] rounded-t-[2rem]">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 rounded-full px-5 py-2 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined fill-icon" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-['Inter'] font-medium text-[11px] tracking-wide uppercase mt-1">Dashboard</span>
+</a>
+<!-- Agenda -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-sky-600 dark:hover:text-sky-300 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-['Inter'] font-medium text-[11px] tracking-wide uppercase mt-1">Agenda</span>
+</a>
+<!-- Patients -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-sky-600 dark:hover:text-sky-300 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-['Inter'] font-medium text-[11px] tracking-wide uppercase mt-1">Patients</span>
+</a>
+<!-- Inventory -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-sky-600 dark:hover:text-sky-300 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-['Inter'] font-medium text-[11px] tracking-wide uppercase mt-1">Inventory</span>
+</a>
+</nav>
+<!-- FAB (Suppressed on Dashboard as per instructions, but placeholder logic if needed for specific screens) -->
+</body></html>

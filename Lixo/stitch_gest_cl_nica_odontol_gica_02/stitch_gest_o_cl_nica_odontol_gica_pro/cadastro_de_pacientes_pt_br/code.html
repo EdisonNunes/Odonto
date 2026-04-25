@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Novo Paciente | Clinical Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#181c20",
+                    "on-error": "#ffffff",
+                    "surface-container": "#ebeef4",
+                    "on-tertiary": "#ffffff",
+                    "background": "#f7f9ff",
+                    "surface-dim": "#d7dae0",
+                    "on-primary-fixed-variant": "#004b74",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-background": "#181c20",
+                    "on-tertiary-container": "#fff6f1",
+                    "on-primary-container": "#f3f7ff",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#0077b6",
+                    "surface-tint": "#006399",
+                    "on-tertiary-fixed-variant": "#6c3a00",
+                    "outline": "#707881",
+                    "inverse-surface": "#2d3135",
+                    "secondary-container": "#9cecfb",
+                    "outline-variant": "#bfc7d1",
+                    "surface-container-highest": "#e0e2e8",
+                    "primary": "#005d90",
+                    "surface-variant": "#e0e2e8",
+                    "surface-container-high": "#e6e8ee",
+                    "on-tertiary-fixed": "#2e1600",
+                    "on-secondary-fixed-variant": "#004f59",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#eef1f6",
+                    "secondary": "#006875",
+                    "tertiary-container": "#a95f00",
+                    "inverse-primary": "#94ccff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f7f9ff",
+                    "on-secondary-container": "#016d7a",
+                    "surface-bright": "#f7f9ff",
+                    "secondary-fixed": "#9feffe",
+                    "tertiary-fixed-dim": "#ffb877",
+                    "tertiary": "#864a00",
+                    "secondary-fixed-dim": "#83d3e1",
+                    "on-primary-fixed": "#001d32",
+                    "primary-fixed": "#cde5ff",
+                    "on-secondary-fixed": "#001f24",
+                    "on-surface-variant": "#404850",
+                    "primary-fixed-dim": "#94ccff",
+                    "surface-container-low": "#f1f4f9",
+                    "tertiary-fixed": "#ffdcc0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-[#f1f4f9] dark:bg-slate-900 transition-colors">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="hover:bg-[#e6e8ee] dark:hover:bg-slate-800 transition-colors p-2 rounded-full Active: opacity-80 duration-150">
+<span class="material-symbols-outlined text-[#0077b6] dark:text-sky-400">arrow_back</span>
+</button>
+<h1 class="font-['Manrope'] font-bold text-xl tracking-tight text-[#0077b6] dark:text-sky-400">Novo Paciente</h1>
+</div>
+<button class="hover:bg-[#e6e8ee] dark:hover:bg-slate-800 transition-colors p-2 rounded-full Active: opacity-80 duration-150">
+<span class="material-symbols-outlined text-[#44474e]">help_outline</span>
+</button>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-6 mt-8">
+<!-- Hero Decorative Section -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary to-primary-container p-8 mb-8 text-on-primary">
+<div class="relative z-10">
+<p class="text-xs font-label tracking-widest uppercase opacity-80 mb-2">Formulário de Ingresso</p>
+<h2 class="text-3xl font-bold leading-tight max-w-md">Vamos começar a cuidar de mais um sorriso hoje.</h2>
+</div>
+<div class="absolute -right-12 -bottom-12 w-64 h-64 bg-secondary-container/20 rounded-full blur-3xl"></div>
+</div>
+<form class="space-y-12">
+<!-- Seção 1: Dados Pessoais -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="col-span-1">
+<h3 class="text-xl font-bold text-primary mb-2">Dados Pessoais</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Informações básicas para identificação e prontuário do paciente.</p>
+</div>
+<div class="md:col-span-2 space-y-6 bg-surface-container-lowest p-8 rounded-xl">
+<div class="grid grid-cols-1 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">Nome Completo</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">person</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-highest border-none rounded-xl focus:ring-2 focus:ring-primary/20 transition-all text-on-surface placeholder:text-outline-variant" placeholder="Ex: Roberto Silva Santos" type="text"/>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">CPF</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">badge</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-highest border-none rounded-xl focus:ring-2 focus:ring-primary/20 transition-all" placeholder="000.000.000-00" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">Data de Nascimento</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">calendar_month</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-highest border-none rounded-xl focus:ring-2 focus:ring-primary/20 transition-all" type="date"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">Gênero</label>
+<div class="flex gap-4">
+<label class="flex-1 flex items-center justify-center py-3 px-4 bg-surface-container-highest rounded-xl cursor-pointer hover:bg-secondary-container transition-all group">
+<input class="hidden peer" name="genero" type="radio"/>
+<span class="text-sm font-medium text-on-surface-variant peer-checked:text-primary">Masculino</span>
+</label>
+<label class="flex-1 flex items-center justify-center py-3 px-4 bg-surface-container-highest rounded-xl cursor-pointer hover:bg-secondary-container transition-all group">
+<input class="hidden peer" name="genero" type="radio"/>
+<span class="text-sm font-medium text-on-surface-variant peer-checked:text-primary">Feminino</span>
+</label>
+<label class="flex-1 flex items-center justify-center py-3 px-4 bg-surface-container-highest rounded-xl cursor-pointer hover:bg-secondary-container transition-all group">
+<input class="hidden peer" name="genero" type="radio"/>
+<span class="text-sm font-medium text-on-surface-variant peer-checked:text-primary">Outro</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Seção 2: Contato & Endereço -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="col-span-1">
+<h3 class="text-xl font-bold text-primary mb-2">Contato</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Canais de comunicação e localização residencial.</p>
+</div>
+<div class="md:col-span-2 space-y-6 bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">Celular</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">phone_iphone</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-highest border-none rounded-xl focus:ring-2 focus:ring-primary/20" placeholder="(00) 00000-0000" type="tel"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">E-mail</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">mail</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-highest border-none rounded-xl focus:ring-2 focus:ring-primary/20" placeholder="paciente@exemplo.com" type="email"/>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-surface-container-low"></div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">CEP</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">map</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-highest border-none rounded-xl focus:ring-2 focus:ring-primary/20" placeholder="00000-000" type="text"/>
+</div>
+</div>
+<div class="md:col-span-2 flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">Rua</label>
+<input class="w-full px-4 py-3 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-on-surface-variant" placeholder="Avenida Principal" readonly="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">Bairro</label>
+<input class="w-full px-4 py-3 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-on-surface-variant" placeholder="Bairro Central" readonly="" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">Cidade</label>
+<input class="w-full px-4 py-3 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-on-surface-variant" placeholder="São Paulo" readonly="" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Seção 3: Informações Adicionais -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="col-span-1">
+<h3 class="text-xl font-bold text-primary mb-2">Clínico</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Detalhes de cobertura e observações iniciais importantes.</p>
+</div>
+<div class="md:col-span-2 space-y-6 bg-surface-container-lowest p-8 rounded-xl">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">Convênio</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant group-focus-within:text-primary transition-colors">medical_information</span>
+<select class="w-full pl-12 pr-4 py-3 bg-surface-container-highest border-none rounded-xl focus:ring-2 focus:ring-primary/20 appearance-none">
+<option>Particular</option>
+<option>Unimed Odonto</option>
+<option>Amil Dental</option>
+<option>SulAmérica</option>
+<option>Bradesco Dental</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold tracking-wider text-outline uppercase ml-1">Observações Clínicas</label>
+<textarea class="w-full p-4 bg-surface-container-highest border-none rounded-xl focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Alergias, medicamentos em uso ou queixas principais..." rows="4"></textarea>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<div class="flex justify-end pt-8 pb-12">
+<button class="w-full md:w-auto bg-primary text-on-primary font-bold px-12 py-4 rounded-xl flex items-center justify-center gap-3 hover:bg-primary-container transition-all shadow-xl shadow-primary/20 active:scale-[0.98]" type="submit">
+<span>Salvar e Continuar</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</form>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50">
+<div class="bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl rounded-t-[24px] shadow-[0_-4px_20px_rgba(0,0,0,0.04)] shadow-2xl flex justify-around items-center px-4 pt-3 pb-6">
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-slate-400 px-5 py-1.5 hover:text-[#0077b6] transition-all scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-['Inter'] font-medium text-[10px] tracking-widest uppercase mt-1">Agenda</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#0077b6] text-white rounded-[24px] px-5 py-1.5 transition-all scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-['Inter'] font-medium text-[10px] tracking-widest uppercase mt-1">Pacientes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-slate-400 px-5 py-1.5 hover:text-[#0077b6] transition-all scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span class="font-['Inter'] font-medium text-[10px] tracking-widest uppercase mt-1">Clínico</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#44474e] dark:text-slate-400 px-5 py-1.5 hover:text-[#0077b6] transition-all scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-['Inter'] font-medium text-[10px] tracking-widest uppercase mt-1">Perfil</span>
+</a>
+</div>
+</nav>
+</body></html>

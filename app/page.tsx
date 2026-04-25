@@ -119,9 +119,8 @@ export default function Dashboard() {
       {/* Header Greeting */}
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-bold text-primary tracking-[0.2em] uppercase mb-2">Sincronização Ativa</p>
           <h1 className="text-3xl md:text-5xl font-black text-on-surface tracking-tighter">
-            Bom dia, {profile?.nome?.split(' ')[0] || 'Doutor'}
+            Bom dia, {profile?.apelido?.split(' ')[0] || 'Doutor'}
           </h1>
           <p className="text-on-surface-variant mt-1 font-medium">Aqui está o resumo da sua operação hoje.</p>
         </div>

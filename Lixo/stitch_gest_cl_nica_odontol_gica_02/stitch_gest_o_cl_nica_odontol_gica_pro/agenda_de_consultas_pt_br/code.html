@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 
-<html lang="en"><head>
+<html lang="pt-BR"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Clinical Curator - Smart Calendar</title>
+<title>Clinical Curator - Agenda Inteligente</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -93,18 +92,18 @@
         }
     </style>
 <style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  </head>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
 <body class="text-on-surface bg-background min-h-screen pb-32">
 <!-- TopAppBar -->
 <header class="bg-[#f1f4f9]/80 backdrop-blur-xl docked full-width top-0 sticky z-50">
 <div class="flex justify-between items-center w-full px-6 py-4 max-w-full">
 <div class="flex items-center gap-4">
 <div class="w-10 h-10 rounded-full overflow-hidden">
-<img alt="Profile picture of Dr. Julian" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional male doctor with a kind expression in a clean clinic setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCopGqed1m7KREKecQ4MO6F6qIg6RsagaRurv07c_5R2KNf7-Q4fGOn7Ocju1zDo8R3c4oq66pHsw-eyBT3j0-I2WXoJbCKtiK4ZE8UybiIMfvYugu4_WWFAuC7sTnmmIDZZpxHRgU_SYthZgj5nl7CBuSIAldMmgbIpiom_-LpH5MC3kQohK8pnMpd6kCRZE6L4zGJJ9dcDIDNmrtcPTegEpRrvd8z4ew_gqxn0XbWLQFK1q61xlD7wFW_KJwppVbmG7dcEXJDDyU5"/>
+<img alt="Foto de perfil do Dr. Julian" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCopGqed1m7KREKecQ4MO6F6qIg6RsagaRurv07c_5R2KNf7-Q4fGOn7Ocju1zDo8R3c4oq66pHsw-eyBT3j0-I2WXoJbCKtiK4ZE8UybiIMfvYugu4_WWFAuC7sTnmmIDZZpxHRgU_SYthZgj5nl7CBuSIAldMmgbIpiom_-LpH5MC3kQohK8pnMpd6kCRZE6L4zGJJ9dcDIDNmrtcPTegEpRrvd8z4ew_gqxn0XbWLQFK1q61xlD7wFW_KJwppVbmG7dcEXJDDyU5"/>
 </div>
 <h1 class="text-[#005d90] font-black tracking-tighter font-['Manrope'] font-extrabold tracking-tight text-2xl">Clinical Curator</h1>
 </div>
@@ -120,18 +119,18 @@
 <!-- Dashboard Header -->
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
 <div>
-<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase text-primary mb-2 block">Weekly Schedule</span>
-<h2 class="font-headline font-extrabold text-4xl text-on-surface tracking-tight">March 11 – 15, 2024</h2>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase text-primary mb-2 block">Cronograma Semanal</span>
+<h2 class="font-headline font-extrabold text-4xl text-on-surface tracking-tight">11 – 15 de Março, 2024</h2>
 </div>
 <div class="flex items-center gap-3">
 <div class="flex bg-surface-container-high p-1 rounded-xl">
-<button class="px-4 py-2 bg-surface-container-lowest text-primary font-bold rounded-lg shadow-sm text-sm">Week</button>
-<button class="px-4 py-2 text-on-surface-variant font-medium rounded-lg text-sm hover:bg-surface-container transition-colors">Day</button>
+<button class="px-4 py-2 bg-surface-container-lowest text-primary font-bold rounded-lg shadow-sm text-sm">Semana</button>
+<button class="px-4 py-2 text-on-surface-variant font-medium rounded-lg text-sm hover:bg-surface-container transition-colors">Dia</button>
 </div>
 <button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 transition-opacity active:scale-95">
 <span class="material-symbols-outlined" data-icon="add">add</span>
-                    Add New Appointment
-                </button>
+                Novo Agendamento
+            </button>
 </div>
 </div>
 <!-- Asymmetric Layout: Calendar + Side Info -->
@@ -142,23 +141,23 @@
 <div class="calendar-grid bg-surface-container-low border-b border-outline-variant/15">
 <div class="p-4"></div>
 <div class="p-4 text-center">
-<p class="font-label text-[10px] font-bold text-outline tracking-widest uppercase mb-1">Mon</p>
+<p class="font-label text-[10px] font-bold text-outline tracking-widest uppercase mb-1">Seg</p>
 <p class="font-headline font-bold text-xl">11</p>
 </div>
 <div class="p-4 text-center bg-primary/5">
-<p class="font-label text-[10px] font-bold text-primary tracking-widest uppercase mb-1">Tue</p>
+<p class="font-label text-[10px] font-bold text-primary tracking-widest uppercase mb-1">Ter</p>
 <p class="font-headline font-bold text-xl text-primary">12</p>
 </div>
 <div class="p-4 text-center text-on-surface">
-<p class="font-label text-[10px] font-bold text-outline tracking-widest uppercase mb-1">Wed</p>
+<p class="font-label text-[10px] font-bold text-outline tracking-widest uppercase mb-1">Qua</p>
 <p class="font-headline font-bold text-xl">13</p>
 </div>
 <div class="p-4 text-center">
-<p class="font-label text-[10px] font-bold text-outline tracking-widest uppercase mb-1">Thu</p>
+<p class="font-label text-[10px] font-bold text-outline tracking-widest uppercase mb-1">Qui</p>
 <p class="font-headline font-bold text-xl">14</p>
 </div>
 <div class="p-4 text-center">
-<p class="font-label text-[10px] font-bold text-outline tracking-widest uppercase mb-1">Fri</p>
+<p class="font-label text-[10px] font-bold text-outline tracking-widest uppercase mb-1">Sex</p>
 <p class="font-headline font-bold text-xl">15</p>
 </div>
 </div>
@@ -179,7 +178,7 @@
 <!-- Mon: Consultation -->
 <div class="absolute top-4 left-2 right-2 h-20 bg-primary-container text-on-primary-container rounded-xl p-3 shadow-sm">
 <div class="flex justify-between items-start mb-1">
-<span class="text-[10px] font-bold uppercase tracking-wider opacity-80">Consultation</span>
+<span class="text-[10px] font-bold uppercase tracking-wider opacity-80">Consulta</span>
 <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
 </div>
 <p class="text-xs font-bold leading-tight">Sarah Jenkins</p>
@@ -189,18 +188,18 @@
 <!-- Tue: Surgery -->
 <div class="absolute top-28 left-2 right-2 h-40 bg-tertiary-container text-on-tertiary-container rounded-xl p-3 shadow-sm">
 <div class="flex justify-between items-start mb-1">
-<span class="text-[10px] font-bold uppercase tracking-wider opacity-80">Surgery</span>
+<span class="text-[10px] font-bold uppercase tracking-wider opacity-80">Cirurgia</span>
 <span class="material-symbols-outlined text-[16px]">pending</span>
 </div>
 <p class="text-xs font-bold leading-tight">Robert Chen</p>
-<p class="text-[10px] mt-2 opacity-70">Wisdom Tooth Extraction</p>
+<p class="text-[10px] mt-2 opacity-70">Extração de Siso</p>
 </div>
 </div>
 <div class="h-[600px] relative border-r border-outline-variant/15">
 <!-- Wed: Cleaning -->
 <div class="absolute top-4 left-2 right-2 h-20 bg-secondary text-white rounded-xl p-3 shadow-sm">
 <div class="flex justify-between items-start mb-1">
-<span class="text-[10px] font-bold uppercase tracking-wider opacity-80">Cleaning</span>
+<span class="text-[10px] font-bold uppercase tracking-wider opacity-80">Limpeza</span>
 <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
 </div>
 <p class="text-xs font-bold leading-tight">Emma Watson</p>
@@ -210,7 +209,7 @@
 <!-- Thu: Consultation -->
 <div class="absolute top-52 left-2 right-2 h-20 bg-primary-container text-on-primary-container rounded-xl p-3 shadow-sm">
 <div class="flex justify-between items-start mb-1">
-<span class="text-[10px] font-bold uppercase tracking-wider opacity-80">Consultation</span>
+<span class="text-[10px] font-bold uppercase tracking-wider opacity-80">Consulta</span>
 <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
 </div>
 <p class="text-xs font-bold leading-tight">Michael Bay</p>
@@ -226,38 +225,38 @@
 <div class="lg:col-span-3 space-y-6">
 <!-- Legend Card -->
 <div class="bg-surface-container-high rounded-3xl p-6">
-<h3 class="font-headline font-bold text-lg mb-4">Categories</h3>
+<h3 class="font-headline font-bold text-lg mb-4">Categorias</h3>
 <div class="space-y-3">
 <div class="flex items-center gap-3">
 <div class="w-3 h-3 rounded-full bg-primary-container"></div>
-<span class="text-sm font-medium">Consultation</span>
+<span class="text-sm font-medium">Consulta</span>
 </div>
 <div class="flex items-center gap-3">
 <div class="w-3 h-3 rounded-full bg-tertiary-container"></div>
-<span class="text-sm font-medium">Surgery</span>
+<span class="text-sm font-medium">Cirurgia</span>
 </div>
 <div class="flex items-center gap-3">
 <div class="w-3 h-3 rounded-full bg-secondary"></div>
-<span class="text-sm font-medium">Cleaning</span>
+<span class="text-sm font-medium">Limpeza</span>
 </div>
 </div>
 </div>
 <!-- Patient Snapshot Bento -->
 <div class="bg-primary p-6 rounded-3xl text-on-primary relative overflow-hidden group">
 <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
-<span class="text-[10px] font-bold uppercase tracking-[0.1em] opacity-70">Next Patient</span>
+<span class="text-[10px] font-bold uppercase tracking-[0.1em] opacity-70">Próximo Paciente</span>
 <h4 class="text-2xl font-headline font-extrabold mt-1">Robert Chen</h4>
-<p class="text-sm mt-4 opacity-90 leading-relaxed">Surgery scheduled for 10:30 AM tomorrow. Requires pre-op sedation review.</p>
+<p class="text-sm mt-4 opacity-90 leading-relaxed">Cirurgia agendada para amanhã às 10:30. Necessita revisão de sedação pré-operatória.</p>
 <button class="mt-6 bg-white/20 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-bold hover:bg-white/30 transition-colors">
-                        View Profile
-                    </button>
+                    Ver Perfil
+                </button>
 </div>
 <!-- Stats Bento -->
 <div class="bg-surface-container-lowest rounded-3xl p-6 shadow-sm border border-outline-variant/10">
-<h3 class="text-outline font-bold text-[10px] uppercase tracking-widest mb-4">Weekly Capacity</h3>
+<h3 class="text-outline font-bold text-[10px] uppercase tracking-widest mb-4">Capacidade Semanal</h3>
 <div class="flex items-end gap-2 mb-2">
 <span class="text-4xl font-headline font-black text-on-surface">84%</span>
-<span class="text-secondary font-bold text-xs mb-1.5">+12% vs LW</span>
+<span class="text-secondary font-bold text-xs mb-1.5">+12% vs. anterior</span>
 </div>
 <div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
 <div class="bg-primary h-full w-[84%] rounded-full"></div>
@@ -270,22 +269,22 @@
 <nav class="fixed bottom-0 left-0 w-full bg-white dark:bg-slate-900 flex justify-around items-center px-4 pb-6 pt-3 rounded-t-[2rem] z-50 shadow-[0_-8px_32px_rgba(24,28,32,0.06)]">
 <a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 hover:text-[#0077b6] dark:hover:text-sky-300 transition-colors" href="#">
 <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
-<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Dashboard</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Início</span>
 </a>
 <a class="flex flex-col items-center justify-center bg-[#0077b6] text-white rounded-2xl px-5 py-2.5 transition-all duration-300 scale-110" href="#">
 <span class="material-symbols-outlined" data-icon="calendar_month" data-weight="fill" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
-<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Calendar</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Agenda</span>
 </a>
 <a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 hover:text-[#0077b6] dark:hover:text-sky-300 transition-colors" href="#">
 <span class="material-symbols-outlined" data-icon="group">group</span>
-<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Patients</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Pacientes</span>
 </a>
 <a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2.5 hover:text-[#0077b6] dark:hover:text-sky-300 transition-colors" href="#">
 <span class="material-symbols-outlined" data-icon="payments">payments</span>
-<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Finance</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Financeiro</span>
 </a>
 </nav>
-<!-- Contextual FAB - suppressed based on hierarchy, but included for Dashboard context as per prompt requirements for 'Add New Appointment' -->
+<!-- Contextual FAB -->
 <div class="fixed bottom-28 right-8 z-40 md:hidden">
 <button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform">
 <span class="material-symbols-outlined" data-icon="add">add</span>

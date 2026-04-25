@@ -14,6 +14,8 @@ import {
   AlertTriangle,
   Clock,
   ArrowUpRight,
+  ArrowRight,
+  Sparkles,
   Edit2,
   Trash2,
   UserPlus,
@@ -35,16 +37,16 @@ import { supabase } from '@/lib/supabase';
 const patientSchema = z.object({
   nome: z.string().min(3, 'Nome deve ter pelo menos 3 caracteres'),
   email: z.string().email('E-mail inválido'),
-  telefone: z.string().min(10, 'Telefone inválido'),
-  idade: z.string().min(1, 'Idade é obrigatória'),
-  tipo_sanguineo: z.string().optional(),
+  telefone: z.string().min(14, 'Telefone inválido'),
+  data_nascimento: z.string().min(10, 'Data de nascimento obrigatória'),
+  tipo_sanguineo: z.string().min(1, 'Selecione o tipo sanguíneo'),
   endereco: z.string().min(5, 'Endereço muito curto'),
 });
 
 const timelineSchema = z.object({
   titulo: z.string().min(3, 'Título obrigatório'),
   descricao: z.string().min(10, 'Descrição detalhada é necessária'),
-  type: z.string().min(1, 'Selecione o tipo'),
+  tipo: z.string().min(1, 'Selecione o tipo'),
   status: z.string().min(1, 'Selecione o status'),
 });
 
@@ -61,6 +63,38 @@ export default function PatientsPage() {
   const [loading, setLoading] = useState(false);
 
   const selectedPatient = patients.find(p => p.id === selectedPatientId) || null;
+
+  const calculateAgeDetail = (dobString: string) => {
+    if (!dobString) return "N/A";
+    const birthDate = new Date(dobString);
+    const today = new Date();
+    
+    let years = today.getFullYear() - birthDate.getFullYear();
+    let months = today.getMonth() - birthDate.getMonth();
+    
+    if (months < 0 || (months === 0 && today.getDate() < birthDate.getDate())) {
+      years--;
+    }
+
+    const lastBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+    if (lastBirthday > today) lastBirthday.setFullYear(today.getFullYear() - 1);
+    
+    const diffTime = Math.abs(today.getTime() - lastBirthday.getTime());
+    const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    
+    return `${years} anos e ${days} dias`;
+  };
+
+  const applyPhoneMask = (value: string) => {
+    const numbers = value.replace(/\D/g, "");
+    if (numbers.length <= 11) {
+      return numbers
+        .replace(/(\d{2})(\d)/, "($1) $2")
+        .replace(/(\d{5})(\d)/, "$1-$2")
+        .substring(0, 15);
+    }
+    return value;
+  };
 
   const fetchPatients = React.useCallback(async () => {
     if (!profile?.clinica_id) return;
@@ -107,19 +141,6 @@ export default function PatientsPage() {
     }
   }, [selectedPatientId, fetchTimeline]);
 
-  if (authLoading || (loading && patients.length === 0)) {
-    return (
-      <div className="flex items-center justify-center min-h-screen bg-surface">
-        <div className="text-center space-y-4">
-          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="font-black text-on-surface-variant uppercase tracking-[0.3em] text-[10px]">
-            {authLoading ? "Autenticando..." : "Sincronizando Pacientes..."}
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   const filteredPatients = patients.filter(p => 
     p.nome.toLowerCase().includes(searchQuery.toLowerCase()) ||
     (p.email && p.email.toLowerCase().includes(searchQuery.toLowerCase())) ||
@@ -137,7 +158,7 @@ export default function PatientsPage() {
         nome: selectedPatient.nome,
         email: selectedPatient.email || '',
         telefone: selectedPatient.telefone || '',
-        idade: String(selectedPatient.idade || ''),
+        data_nascimento: selectedPatient.data_nascimento || '',
         tipo_sanguineo: selectedPatient.tipo_sanguineo || '',
         endereco: selectedPatient.endereco || '',
       });
@@ -148,13 +169,33 @@ export default function PatientsPage() {
     resolver: zodResolver(timelineSchema),
   });
 
+  if (authLoading || (loading && patients.length === 0)) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-surface">
+        <div className="text-center space-y-4">
+          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="font-black text-on-surface-variant uppercase tracking-[0.3em] text-[10px]">
+            {authLoading ? "Autenticando..." : "Sincronizando Pacientes..."}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   const onPatientSubmit = async (data: PatientFormValues) => {
     if (!profile?.clinica_id) return;
+
+    const birthDate = new Date(data.data_nascimento);
+    const today = new Date();
+    let calculatedAge = today.getFullYear() - birthDate.getFullYear();
+    if (today.getMonth() < birthDate.getMonth() || (today.getMonth() === birthDate.getMonth() && today.getDate() < birthDate.getDate())) {
+      calculatedAge--;
+    }
 
     const patientData = {
       ...data,
       clinica_id: profile.clinica_id,
-      idade: parseInt(data.idade),
+      idade: calculatedAge,
     };
 
     if (activeModal === 'edit' && selectedPatientId) {
@@ -216,19 +257,9 @@ export default function PatientsPage() {
 
   const handleExportPatientHistory = () => {
     // Export selected patient timeline
-    exportToCSV(timeline, `historico_${selectedPatient.name.replace(/\s+/g, '_').toLowerCase()}`);
+    if (!selectedPatient) return;
+    exportToCSV(timeline, `historico_${selectedPatient.nome.replace(/\s+/g, '_').toLowerCase()}`);
   };
-
-  if (loading && patients.length === 0) {
-    return (
-      <div className="flex items-center justify-center min-h-screen bg-surface">
-        <div className="text-center space-y-4">
-          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="font-black text-on-surface-variant uppercase tracking-[0.3em] text-[10px]">Carregando Pacientes...</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="flex flex-col lg:flex-row min-h-screen bg-surface">
@@ -247,7 +278,7 @@ export default function PatientsPage() {
               </button>
               <button 
                 onClick={() => {
-                  patientForm.reset({ nome: '', email: '', telefone: '', idade: '', tipo_sanguineo: '', endereco: '' });
+                  patientForm.reset({ nome: '', email: '', telefone: '', data_nascimento: '', tipo_sanguineo: '', endereco: '' });
                   setActiveModal('create');
                 }}
                 className="p-3 bg-primary/10 text-primary rounded-2xl hover:bg-primary/20 transition-all border border-primary/20"
@@ -308,239 +339,216 @@ export default function PatientsPage() {
           )}
         </div>
       </aside>
-
-      {/* Profile Detail */}
-      <main className="flex-1 p-4 lg:p-10 space-y-10 overflow-y-auto max-h-screen scrollbar-hide">
+          {/* Profile Detail */}
+      <main className="flex-1 p-4 lg:p-8 space-y-8 overflow-y-auto max-h-screen scrollbar-hide bg-slate-50/50">
         {selectedPatient ? (
-          <>
-            {/* Patient Profile Header */}
-            <section className="flex flex-col lg:flex-row gap-10 items-center lg:items-end justify-between">
-              <div className="flex flex-col lg:flex-row gap-10 items-center lg:items-end">
-                <div className="relative group">
-                  <div className="w-32 h-32 lg:w-56 lg:h-56 rounded-[32px] overflow-hidden shadow-2xl bg-card border border-border group-hover:border-primary transition-all duration-500 relative">
+          <div className="max-w-6xl mx-auto space-y-8">
+            {/* 1. Header & Actions - Linear & Professional */}
+            <div className="bg-white border border-border rounded-xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="flex items-center gap-6">
+                <div className="relative h-20 w-20 shrink-0">
+                  <div className="h-full w-full rounded-2xl overflow-hidden border border-border bg-slate-100">
                     <ZoomableImage 
-                      src={`https://picsum.photos/seed/${selectedPatient.id}/400`} 
+                      src={`https://picsum.photos/seed/${selectedPatient.id}/200`} 
                       alt={selectedPatient.nome} 
                       fill
-                      className="object-cover group-hover:scale-105 transition-all duration-700"
+                      className="object-cover"
                       referrerPolicy="no-referrer"
                     />
                   </div>
-                  <div className="absolute -bottom-2 -right-2 bento-gradient text-white p-3 rounded-2xl shadow-lg border-4 border-surface">
-                    <CheckCircle2 size={18} />
+                  <div className="absolute -bottom-1 -right-1 bg-emerald-500 h-6 w-6 rounded-full border-2 border-white flex items-center justify-center text-white">
+                    <CheckCircle2 size={12} />
                   </div>
                 </div>
-
-                <div className="flex-1 space-y-6 text-center lg:text-left">
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
-                      <h1 className="text-4xl lg:text-6xl font-black text-on-surface tracking-tighter">{selectedPatient.nome}</h1>
-                      <span className="bg-primary/10 text-primary px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] border border-primary/20">Tratamento Ativo</span>
-                    </div>
-                    <p className="text-on-surface-variant font-medium flex items-center justify-center lg:justify-start gap-3">
-                      <span className="font-black text-on-surface text-[10px] opacity-30 select-all">{selectedPatient.id}</span>
-                      <span className="w-1 h-1 rounded-full bg-border" />
-                      <span>Na clínica • Bio: {selectedPatient.tipo_sanguineo}</span>
-                    </p>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-3">
+                    <h1 className="text-2xl font-black text-on-surface tracking-tight">{selectedPatient.nome}</h1>
+                    <span className="bg-emerald-50 text-emerald-600 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border border-emerald-100">Prontuário Ativo</span>
                   </div>
-
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-3xl">
-                    <div className="bg-card p-4 rounded-3xl border border-border">
-                      <p className="text-[9px] font-black text-on-surface-variant uppercase tracking-widest mb-1">Idade</p>
-                      <p className="text-xl font-black text-on-surface">{selectedPatient.idade}</p>
-                    </div>
-                    <div className="bg-card p-4 rounded-3xl border border-border">
-                      <p className="text-[9px] font-black text-on-surface-variant uppercase tracking-widest mb-1">Tipo Sanguíneo</p>
-                      <p className="text-xl font-black text-on-surface">{selectedPatient.tipo_sanguineo}</p>
-                    </div>
-                    <div className="bg-card p-4 rounded-3xl border border-border">
-                      <p className="text-[9px] font-black text-on-surface-variant uppercase tracking-widest mb-1">Última Visita</p>
-                      <p className="text-sm font-black text-on-surface">
-                        {selectedPatient.ultima_visita ? new Date(selectedPatient.ultima_visita).toLocaleDateString('pt-BR') : 'Primeira vez'}
-                      </p>
-                    </div>
-                    <div className="bg-card p-4 rounded-3xl border border-border">
-                      <p className="text-[9px] font-black text-on-surface-variant uppercase tracking-widest mb-1">Responsável</p>
-                      <p className="text-xl font-black text-primary">Julian S.</p>
-                    </div>
+                  <div className="flex items-center gap-2 text-on-surface-variant text-sm font-medium">
+                    <span className="font-mono text-xs opacity-50">ID: {selectedPatient.id}</span>
+                    <span className="h-1 w-1 rounded-full bg-border" />
+                    <span>Cadastro em {new Date(selectedPatient.created_at).toLocaleDateString('pt-BR')}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Global CRUD Actions */}
-              <div className="flex lg:flex-col gap-3 self-center lg:self-end">
+              <div className="flex gap-2">
                 <button 
                   onClick={() => setActiveModal('edit')}
-                  className="flex items-center justify-center gap-2 bg-card text-on-surface border border-border px-6 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-slate-50 transition-all active:scale-95"
+                  className="flex items-center gap-2 bg-white text-on-surface border border-border px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-slate-50 transition-all border-b-2 active:translate-y-px active:border-b-0"
                 >
-                  <Edit2 size={18} className="text-primary" />
-                  <span className="hidden sm:inline">Editar</span>
+                  <Edit2 size={14} className="text-primary" />
+                  Editar Perfil
                 </button>
                 <button 
                   onClick={() => setActiveModal('delete')}
-                  className="flex items-center justify-center gap-2 bg-card text-rose-600 border border-border px-6 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-rose-50 transition-all active:scale-95"
+                  className="flex items-center gap-2 bg-rose-50 text-rose-600 border border-rose-100 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-rose-100 transition-all border-b-2 border-b-rose-200 active:translate-y-px active:border-b-0"
                 >
-                  <Trash2 size={18} />
-                  <span className="hidden sm:inline">Excluir</span>
+                  <Trash2 size={14} />
+                  Excluir
                 </button>
               </div>
-            </section>
+            </div>
 
-            {/* Grid Layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left Column: Info & Alerts */}
-              <div className="lg:col-span-4 space-y-6">
-                <div className="bento-card space-y-8">
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-on-surface-variant border-b border-border pb-4">Info de Contato</p>
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-5">
-                      <div className="w-12 h-12 rounded-2xl bg-surface border border-border flex items-center justify-center text-primary-container">
-                        <Phone size={20} />
-                      </div>
-                      <p className="text-sm font-bold text-on-surface">{selectedPatient.telefone}</p>
-                    </div>
-                    <div className="flex items-center gap-5">
-                      <div className="w-12 h-12 rounded-2xl bg-surface border border-border flex items-center justify-center text-primary-container">
-                        <Mail size={20} />
-                      </div>
-                      <p className="text-sm font-bold text-on-surface">{selectedPatient.email}</p>
-                    </div>
-                    <div className="flex items-center gap-5">
-                      <div className="w-12 h-12 rounded-2xl bg-surface border border-border flex items-center justify-center text-primary-container">
-                        <MapPin size={20} />
-                      </div>
-                      <p className="text-sm font-bold text-on-surface">{selectedPatient.endereco}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="bg-blue-500/5 p-8 rounded-[32px] border border-blue-500/10 space-y-5">
-                  <div className="flex items-center gap-3 text-blue-600">
-                    <AlertTriangle size={24} />
-                    <h3 className="text-lg font-black tracking-tight">Protocolo de Alerta</h3>
-                  </div>
-                  <p className="text-slate-600 text-sm font-medium leading-relaxed">
-                    Sensibilidade à Penicilina e Epinefrina. Monitorar sinais vitais em caso de sedação.
-                  </p>
-                </div>
-
-                <Link href="/agenda" className="bento-card group hover:bg-primary transition-all duration-500 p-8 flex items-center justify-between mt-6">
-                  <div className="space-y-2">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant group-hover:text-white transition-colors">Próxima Consulta</p>
-                    <h4 className="text-xl font-black group-hover:text-white transition-colors">Agendar Retorno</h4>
-                  </div>
-                  <div className="w-12 h-12 rounded-2xl bg-surface border border-border flex items-center justify-center text-primary group-hover:bg-white group-hover:text-primary transition-all">
-                    <Clock size={22} />
-                  </div>
-                </Link>
+            {/* 2. Quick Summary Bar - Objective Info */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="bg-white border border-border rounded-xl p-4 shadow-sm">
+                <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block mb-1">Idade Precisa</span>
+                <p className="text-lg font-black text-on-surface">{calculateAgeDetail(selectedPatient.data_nascimento)}</p>
               </div>
+              <div className="bg-white border border-border rounded-xl p-4 shadow-sm">
+                <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block mb-1">Tipo Sanguíneo</span>
+                <p className="text-lg font-black text-primary">{selectedPatient.tipo_sanguineo}</p>
+              </div>
+              <div className="bg-white border border-border rounded-xl p-4 shadow-sm">
+                <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block mb-1">Contato Principal</span>
+                <p className="text-lg font-black text-on-surface">{selectedPatient.telefone}</p>
+              </div>
+              <div className="bg-white border border-border rounded-xl p-4 shadow-sm">
+                <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block mb-1">Última Visita</span>
+                <p className="text-lg font-black text-on-surface">
+                  {selectedPatient.ultima_visita ? new Date(selectedPatient.ultima_visita).toLocaleDateString('pt-BR') : 'Sem histórico'}
+                </p>
+              </div>
+            </div>
 
-              {/* Right Column: Timeline & Photos */}
-              <div className="lg:col-span-8 space-y-8">
-                <div className="bento-card relative overflow-hidden">
-                  <div className="flex justify-between items-center mb-10">
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-on-surface-variant">Prontuário Evolutivo</p>
-                    <div className="flex items-center gap-4">
+            {/* 3. Main Split View - Data vs Clinical Record */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              {/* Left Column - Clinical Timeline (Main) */}
+              <div className="lg:col-span-2 space-y-6">
+                <div className="bg-white border border-border rounded-xl shadow-sm overflow-hidden">
+                  <div className="bg-slate-50 px-6 py-4 border-b border-border flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="text-primary" size={18} />
+                      <h3 className="text-sm font-black uppercase tracking-widest text-on-surface">Prontuário Evolutivo</h3>
+                    </div>
+                    <div className="flex gap-4">
                       <button 
                         onClick={() => {
                           timelineForm.reset();
                           setActiveModal('timeline');
                         }}
-                        className="flex items-center gap-2 bg-slate-50 border border-border text-on-surface-variant px-4 py-2 rounded-xl font-black text-[10px] uppercase tracking-widest hover:text-primary transition-all"
+                        className="text-primary font-black text-[10px] uppercase tracking-widest flex items-center gap-1.5 hover:underline"
                       >
                         <Plus size={14} />
-                        <span>Nova Entrada</span>
+                        Nova Entrada
                       </button>
                       <button 
                         onClick={handleExportPatientHistory}
-                        className="text-primary font-bold text-xs hover:underline flex items-center gap-2"
+                        className="text-on-surface-variant font-bold text-[10px] uppercase tracking-widest hover:text-primary transition-colors"
                       >
-                        <span>Exportar CSV</span>
-                      </button>
-                      <button 
-                        onClick={() => exportToPDF()}
-                        className="text-primary font-bold text-xs hover:underline flex items-center gap-2"
-                      >
-                        <span>Imprimir PDF</span>
-                        <ArrowUpRight size={14} />
+                        Download CSV
                       </button>
                     </div>
                   </div>
-
-                  <div className="relative pl-8 border-l border-border space-y-12 ml-2">
-                    {timeline.length > 0 ? timeline.map((item, i) => (
-                      <div key={item.id} className="relative group">
-                        <div className={cn(
-                          "absolute -left-[41px] top-1.5 w-4 h-4 rounded-full ring-8 ring-card transition-all",
-                          i === 0 ? "bg-primary shadow-[0_0_10px_rgba(59,130,246,0.5)]" : "bg-border"
-                        )} />
-                        <div className="space-y-3">
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <h4 className="font-black text-lg text-on-surface leading-tight transition-colors group-hover:text-primary">{item.titulo}</h4>
-                            <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">
-                              {new Date(item.data).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()}
-                            </span>
-                          </div>
-                          <p className="text-on-surface-variant font-medium leading-relaxed max-w-2xl text-sm">{item.descricao}</p>
-                          <div className="flex gap-3">
-                            <span className="bg-surface text-on-surface-variant px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-widest border border-border">{item.status}</span>
-                            <span className="bg-primary/5 text-primary px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-widest border border-primary/10">{item.tipo}</span>
+                  <div className="p-8">
+                    <div className="relative pl-8 border-l-2 border-slate-100 space-y-10">
+                      {timeline.length > 0 ? timeline.map((item, i) => (
+                        <div key={item.id} className="relative">
+                          <div className={cn(
+                            "absolute -left-[41px] top-1 w-4 h-4 rounded-full border-4 border-white transition-all",
+                            i === 0 ? "bg-primary shadow-sm" : "bg-slate-300"
+                          )} />
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between">
+                              <h4 className="font-black text-on-surface">{item.titulo}</h4>
+                              <span className="text-[10px] font-bold text-on-surface-variant bg-slate-100 px-2 py-0.5 rounded uppercase">{new Date(item.data).toLocaleDateString('pt-BR')}</span>
+                            </div>
+                            <p className="text-sm text-on-surface-variant leading-relaxed">{item.descricao}</p>
+                            <div className="flex gap-2">
+                              <span className="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-blue-50 text-blue-600 border border-blue-100">{item.tipo}</span>
+                              <span className="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-slate-50 text-slate-500 border border-slate-200">{item.status}</span>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    )) : (
-                      <div className="py-10 text-center opacity-30 italic text-sm">Nenhum registro encontrado.</div>
-                    )}
+                      )) : (
+                        <div className="text-center py-10">
+                          <p className="text-on-surface-variant/40 italic text-sm">Nenhum registro clínico encontrado.</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column - Secondary Info */}
+              <div className="space-y-6">
+                {/* Contact Data Card */}
+                <div className="bg-white border border-border rounded-xl shadow-sm overflow-hidden">
+                  <div className="bg-slate-50 px-6 py-4 border-b border-border">
+                    <h3 className="text-sm font-black uppercase tracking-widest text-on-surface">Endereço e Social</h3>
+                  </div>
+                  <div className="p-6 space-y-5">
+                    <div className="space-y-1">
+                      <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">E-mail</span>
+                      <p className="text-sm font-bold text-on-surface">{selectedPatient.email}</p>
+                    </div>
+                    <div className="space-y-1">
+                      <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Endereço Completo</span>
+                      <p className="text-sm font-bold text-on-surface leading-tight">{selectedPatient.endereco}</p>
+                    </div>
+                    <div className="pt-4 border-t border-dashed border-border">
+                      <Link href="/agenda" className="flex items-center justify-between w-full text-left group">
+                        <div className="space-y-0.5">
+                          <span className="text-[10px] font-black text-primary uppercase tracking-widest">Agendamento</span>
+                          <p className="text-sm font-black text-on-surface">Marcar Retorno</p>
+                        </div>
+                        <ArrowRight size={16} className="text-primary-variant opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
 
-                <section className="space-y-6">
-                  <h3 className="text-xl font-black text-on-surface px-4 tracking-tighter">Galeria de Evolução</h3>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    <div className="col-span-2 row-span-2 rounded-[32px] overflow-hidden bg-card border border-border group relative transition-all active:scale-[0.98]">
-                      <ZoomableImage 
-                        src="https://picsum.photos/seed/evolution/800/800"
-                        alt="Clinical Macro"
-                        fill
-                        className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                        referrerPolicy="no-referrer"
-                      />
-                      <div className="absolute top-6 left-6 bg-white/40 backdrop-blur-xl px-4 py-2 rounded-full border border-border pointer-events-none">
-                        <p className="text-on-surface text-[9px] font-black uppercase tracking-[0.2em]">Visão Atual</p>
-                      </div>
-                    </div>
-                    <div className="rounded-[24px] overflow-hidden bg-card border border-border aspect-square group relative transition-all active:scale-95">
-                      <ZoomableImage 
-                        src="https://picsum.photos/seed/step1/400/400"
-                        alt="Step 1"
-                        fill
-                        className="object-cover transition-all duration-700"
-                        referrerPolicy="no-referrer"
-                      />
-                    </div>
-                    <div className="rounded-[24px] overflow-hidden bg-card border border-border aspect-square group relative transition-all active:scale-95">
-                      <ZoomableImage 
-                        src="https://picsum.photos/seed/step2/400/400"
-                        alt="Step 2"
-                        fill
-                        className="object-cover transition-all duration-700"
-                        referrerPolicy="no-referrer"
-                      />
-                    </div>
-                    <div className="rounded-[24px] overflow-hidden bg-card border border-border aspect-square flex items-center justify-center p-6 text-on-surface-variant hover:text-primary transition-colors cursor-pointer group hover:bg-slate-50">
-                      <div className="text-center">
-                        <Plus className="mx-auto mb-2" size={24} />
-                        <p className="text-[10px] font-black uppercase tracking-widest">Anexar</p>
-                      </div>
-                    </div>
+                {/* Health Alerts Card */}
+                <div className="bg-rose-50 border border-rose-100 rounded-xl p-6 space-y-3">
+                  <div className="flex items-center gap-2 text-rose-600">
+                    <AlertTriangle size={18} />
+                    <h3 className="text-xs font-black uppercase tracking-widest">Alertas de Saúde</h3>
                   </div>
-                </section>
+                  <p className="text-xs font-bold text-rose-800/70 leading-relaxed">
+                    Sensibilidade à Penicilina e Epinefrina detectada. Requer monitoramento contínuo em procedimentos invasivos.
+                  </p>
+                </div>
               </div>
             </div>
-          </>
+
+            {/* 4. Photo Gallery - Moved to the end */}
+            <div className="bg-white border border-border rounded-xl shadow-sm overflow-hidden">
+              <div className="bg-slate-50 px-6 py-4 border-b border-border flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="text-primary" size={18} />
+                  <h3 className="text-sm font-black uppercase tracking-widest text-on-surface">Galeria de Evolução Clínica</h3>
+                </div>
+                <button className="text-[10px] font-black uppercase tracking-widest bg-white border border-border px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">
+                  Adicionar Fotos
+                </button>
+              </div>
+              <div className="p-8">
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                  <div className="aspect-square rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer border border-border">
+                    <ZoomableImage src="https://picsum.photos/seed/ev1/300" alt="Evolução" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                  </div>
+                  <div className="aspect-square rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer border border-border">
+                    <ZoomableImage src="https://picsum.photos/seed/ev2/300" alt="Evolução" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                  </div>
+                  <div className="aspect-square rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer border border-border">
+                    <ZoomableImage src="https://picsum.photos/seed/ev3/300" alt="Evolução" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                  </div>
+                  <button className="aspect-square rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center gap-2 hover:bg-slate-50 hover:border-primary transition-all group">
+                    <Plus className="text-slate-300 group-hover:text-primary transition-colors" size={24} />
+                    <span className="text-[9px] font-black uppercase tracking-widest text-slate-400 group-hover:text-primary transition-colors">Anexar</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         ) : (
-          <div className="flex items-center justify-center h-full text-on-surface-variant/40">
-            <p className="font-black uppercase tracking-widest">Selecione um paciente para ver detalhes</p>
+          <div className="flex flex-col items-center justify-center h-full text-on-surface-variant/40 space-y-4">
+            <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center">
+              <UserPlus size={32} className="opacity-20" />
+            </div>
+            <p className="font-black uppercase tracking-[0.2em] text-xs">Selecione um paciente para ver o prontuário</p>
           </div>
         )}
       </main>
@@ -565,18 +573,32 @@ export default function PatientsPage() {
             </div>
             <div className="space-y-2">
               <label className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant ml-1">Telefone</label>
-              <input {...patientForm.register('telefone')} className="w-full px-4 py-3 bg-slate-50 border border-border rounded-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20 outline-none" placeholder="(00) 00000-0000" />
+              <input 
+                {...patientForm.register('telefone')} 
+                onChange={(e) => {
+                  const masked = applyPhoneMask(e.target.value);
+                  patientForm.setValue('telefone', masked);
+                }}
+                className="w-full px-4 py-3 bg-slate-50 border border-border rounded-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20 outline-none" 
+                placeholder="(00) 00000-0000" 
+              />
               {patientForm.formState.errors.telefone && <p className="text-[10px] text-rose-500 font-bold ml-1">{patientForm.formState.errors.telefone.message}</p>}
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant ml-1">Idade</label>
-                <input {...patientForm.register('idade')} className="w-full px-4 py-3 bg-slate-50 border border-border rounded-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20 outline-none" placeholder="28" />
-                {patientForm.formState.errors.idade && <p className="text-[10px] text-rose-500 font-bold ml-1">{patientForm.formState.errors.idade.message}</p>}
+                <label className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant ml-1">Data de Nascimento</label>
+                <input type="date" {...patientForm.register('data_nascimento')} className="w-full px-4 py-3 bg-slate-50 border border-border rounded-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20 outline-none" />
+                {patientForm.formState.errors.data_nascimento && <p className="text-[10px] text-rose-500 font-bold ml-1">{patientForm.formState.errors.data_nascimento.message}</p>}
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant ml-1">Tipo Sanguíneo</label>
-                <input {...patientForm.register('tipo_sanguineo')} className="w-full px-4 py-3 bg-slate-50 border border-border rounded-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20 outline-none" placeholder="O+" />
+                <select {...patientForm.register('tipo_sanguineo')} className="w-full px-4 py-3 bg-slate-50 border border-border rounded-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20 outline-none appearance-none bg-white">
+                  <option value="">Selecione...</option>
+                  {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(t => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
+                </select>
+                {patientForm.formState.errors.tipo_sanguineo && <p className="text-[10px] text-rose-500 font-bold ml-1">{patientForm.formState.errors.tipo_sanguineo.message}</p>}
               </div>
             </div>
           </div>

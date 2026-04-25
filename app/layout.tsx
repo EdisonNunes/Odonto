@@ -15,7 +15,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: 'Clinical Curator | Gestão Clínica de Alta Performance',
+  title: 'Gestão Clínica de Alta Performance',
   description: 'Sistema premium de gestão clínica para profissionais de saúde.',
 };
 

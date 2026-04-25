@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina Dental - Gestão Clínica</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2d3135",
+                        "on-background": "#181c20",
+                        "on-secondary-fixed-variant": "#004f59",
+                        "tertiary": "#864a00",
+                        "inverse-on-surface": "#eef1f6",
+                        "surface": "#f7f9ff",
+                        "on-surface": "#181c20",
+                        "on-primary-fixed-variant": "#004b74",
+                        "tertiary-fixed-dim": "#ffb877",
+                        "on-primary-container": "#f3f7ff",
+                        "surface-bright": "#f7f9ff",
+                        "primary-container": "#0077b6",
+                        "inverse-primary": "#94ccff",
+                        "secondary-fixed-dim": "#83d3e1",
+                        "on-secondary-container": "#016d7a",
+                        "tertiary-container": "#a95f00",
+                        "secondary-fixed": "#9feffe",
+                        "on-tertiary-fixed-variant": "#6c3a00",
+                        "background": "#f7f9ff",
+                        "surface-container-high": "#e6e8ee",
+                        "surface-container": "#ebeef4",
+                        "surface-dim": "#d7dae0",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#bfc7d1",
+                        "on-tertiary-fixed": "#2e1600",
+                        "surface-container-low": "#f1f4f9",
+                        "on-tertiary-container": "#fff6f1",
+                        "outline": "#707881",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#006399",
+                        "surface-container-highest": "#e0e2e8",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#001d32",
+                        "tertiary-fixed": "#ffdcc0",
+                        "secondary": "#006875",
+                        "primary-fixed-dim": "#94ccff",
+                        "primary": "#005d90",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e0e2e8",
+                        "primary-fixed": "#cde5ff",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#9cecfb",
+                        "on-secondary-fixed": "#001f24",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#404850"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9ff; }
+        .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar Integration -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-slate-100 dark:bg-slate-900 flex flex-col h-full py-6 z-50">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dentistry</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-sky-800 dark:text-sky-300 font-headline leading-none">Lumina Dental</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1 font-semibold">Gestão Clínica</p>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<!-- Active Tab: Painel Geral -->
+<a class="flex items-center px-4 py-3 text-sky-700 dark:text-sky-400 font-bold border-r-4 border-sky-700 dark:border-sky-400 bg-white dark:bg-slate-800/50 transition-all font-headline text-sm tracking-wide" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                Painel Geral
+            </a>
+<a class="flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 hover:bg-white/80 dark:hover:bg-slate-800 transition-colors duration-200 font-headline text-sm tracking-wide" href="#">
+<span class="material-symbols-outlined mr-3">calendar_today</span>
+                Agenda
+            </a>
+<a class="flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 hover:bg-white/80 dark:hover:bg-slate-800 transition-colors duration-200 font-headline text-sm tracking-wide" href="#">
+<span class="material-symbols-outlined mr-3">groups</span>
+                Pacientes
+            </a>
+<a class="flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 hover:bg-white/80 dark:hover:bg-slate-800 transition-colors duration-200 font-headline text-sm tracking-wide" href="#">
+<span class="material-symbols-outlined mr-3">payments</span>
+                Faturamento
+            </a>
+<a class="flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 hover:bg-white/80 dark:hover:bg-slate-800 transition-colors duration-200 font-headline text-sm tracking-wide" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                Configurações
+            </a>
+</nav>
+<div class="px-6 mb-6">
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+                Nova Consulta
+            </button>
+</div>
+<div class="px-3 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 hover:bg-white/80 transition-colors font-headline text-sm tracking-wide" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+                Suporte
+            </a>
+<a class="flex items-center px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 hover:bg-white/80 transition-colors font-headline text-sm tracking-wide" href="#">
+<span class="material-symbols-outlined mr-3">logout</span>
+                Sair
+            </a>
+</div>
+</aside>
+<!-- TopNavBar Integration -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex items-center justify-between px-8 ml-64 z-40 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm w-80 focus:ring-2 focus:ring-sky-500/20 placeholder:text-slate-400" placeholder="Pesquisar paciente ou prontuário..." type="text"/>
+</div>
+<nav class="flex gap-6 font-['Inter'] text-sm font-semibold">
+<a class="text-slate-500 hover:text-sky-600 transition-colors" href="#">Relatórios</a>
+<a class="text-slate-500 hover:text-sky-600 transition-colors" href="#">Inventário</a>
+</nav>
+</div>
+<div class="flex items-center gap-5">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-500 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-slate-500 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface leading-none">Dr. Ricardo Silva</p>
+<p class="text-[10px] text-slate-500 mt-1">Cirurgião Dentista</p>
+</div>
+<img alt="Avatar do Dentista" class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover" data-alt="professional headshot of a smiling male dentist in a white clinical coat in a bright modern dental office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCk7IzoEMlD0WfE5Oaa4HC4BHqtc1g02WbvSotV-65fR9g6O8jj3hTUp2277kN40YMODtNYpoPMRzo0O6SBDlP5bpfaAyCOWwocUhMXjWCFT9ds2U5w1GSlv9FDLgJzCtoer98q1bUWju52eLUF3iWDkkEoiAQq7NAPtNWlJtRmTvcfb4ZWd1-DqDJ1EqfFjPp7gkxURBWGHpWHrt4kNmg5uqY2b7c5gJtBjWeXwLC7AS4RYQeuJODgoargWUHFu-3V8JN3EIi_mAWg"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-64 pt-24 p-8 min-h-screen">
+<!-- Welcome Header -->
+<section class="mb-10">
+<h2 class="text-3xl font-extrabold font-headline text-on-surface tracking-tight">Bem-vindo de volta, Dr. Ricardo</h2>
+<p class="text-on-surface-variant mt-2 font-medium">Sua clínica está com 85% de ocupação para hoje. Ótimo trabalho!</p>
+</section>
+<!-- KPI Row -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest font-label">Faturamento Mensal</span>
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors">payments</span>
+</div>
+<div>
+<h3 class="text-2xl font-extrabold font-headline text-on-surface">R$ 142.850,00</h3>
+<p class="text-xs text-secondary font-semibold mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +12.5% vs mês anterior
+                    </p>
+</div>
+<div class="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl"></div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest font-label">Novos Pacientes</span>
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors">person_add</span>
+</div>
+<div>
+<h3 class="text-2xl font-extrabold font-headline text-on-surface">48</h3>
+<p class="text-xs text-secondary font-semibold mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> 8 novos esta semana
+                    </p>
+</div>
+<div class="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary/5 rounded-full blur-2xl"></div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest font-label">Taxa de Retorno</span>
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors">cached</span>
+</div>
+<div>
+<h3 class="text-2xl font-extrabold font-headline text-on-surface">64%</h3>
+<p class="text-xs text-tertiary font-semibold mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">horizontal_rule</span> Estável
+                    </p>
+</div>
+<div class="absolute -bottom-4 -right-4 w-24 h-24 bg-tertiary/5 rounded-full blur-2xl"></div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest font-label">Consultas Hoje</span>
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary transition-colors">event_available</span>
+</div>
+<div>
+<h3 class="text-2xl font-extrabold font-headline text-on-surface">12</h3>
+<p class="text-xs text-secondary font-semibold mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">check_circle</span> 4 concluídas
+                    </p>
+</div>
+<div class="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl"></div>
+</div>
+</section>
+<!-- Central Grid & Notifications -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Left: Main Content (8 cols) -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Financial Chart Visual Placeholder -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-none">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h4 class="text-lg font-bold font-headline text-on-surface">Fluxo de Caixa Mensal</h4>
+<p class="text-xs text-on-surface-variant font-medium">Comparativo de Receitas vs Despesas</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-xs font-semibold text-on-surface-variant">Receitas</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+<span class="text-xs font-semibold text-on-surface-variant">Despesas</span>
+</div>
+</div>
+</div>
+<!-- Chart Placeholder -->
+<div class="h-64 w-full flex items-end gap-4 px-2">
+<div class="flex-1 flex flex-col gap-1 items-center group">
+<div class="w-full flex items-end gap-1 h-40">
+<div class="flex-1 bg-primary rounded-t-lg h-full opacity-80 group-hover:opacity-100 transition-all"></div>
+<div class="flex-1 bg-secondary-container rounded-t-lg h-1/4 opacity-80 group-hover:opacity-100 transition-all"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 mt-2">JAN</span>
+</div>
+<div class="flex-1 flex flex-col gap-1 items-center group">
+<div class="w-full flex items-end gap-1 h-40">
+<div class="flex-1 bg-primary rounded-t-lg h-3/4 opacity-80 group-hover:opacity-100 transition-all"></div>
+<div class="flex-1 bg-secondary-container rounded-t-lg h-1/3 opacity-80 group-hover:opacity-100 transition-all"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 mt-2">FEV</span>
+</div>
+<div class="flex-1 flex flex-col gap-1 items-center group">
+<div class="w-full flex items-end gap-1 h-40">
+<div class="flex-1 bg-primary rounded-t-lg h-5/6 opacity-80 group-hover:opacity-100 transition-all"></div>
+<div class="flex-1 bg-secondary-container rounded-t-lg h-1/5 opacity-80 group-hover:opacity-100 transition-all"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 mt-2">MAR</span>
+</div>
+<div class="flex-1 flex flex-col gap-1 items-center group">
+<div class="w-full flex items-end gap-1 h-40">
+<div class="flex-1 bg-primary rounded-t-lg h-[90%] opacity-80 group-hover:opacity-100 transition-all"></div>
+<div class="flex-1 bg-secondary-container rounded-t-lg h-[25%] opacity-80 group-hover:opacity-100 transition-all"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 mt-2">ABR</span>
+</div>
+<div class="flex-1 flex flex-col gap-1 items-center group">
+<div class="w-full flex items-end gap-1 h-40">
+<div class="flex-1 bg-primary rounded-t-lg h-full opacity-80 group-hover:opacity-100 transition-all"></div>
+<div class="flex-1 bg-secondary-container rounded-t-lg h-1/4 opacity-80 group-hover:opacity-100 transition-all"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 mt-2">MAI</span>
+</div>
+<div class="flex-1 flex flex-col gap-1 items-center group">
+<div class="w-full flex items-end gap-1 h-40">
+<div class="flex-1 bg-primary rounded-t-lg h-[95%] opacity-80 group-hover:opacity-100 transition-all"></div>
+<div class="flex-1 bg-secondary-container rounded-t-lg h-[30%] opacity-80 group-hover:opacity-100 transition-all"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 mt-2">JUN</span>
+</div>
+</div>
+</div>
+<!-- Appointments List -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-none">
+<div class="flex justify-between items-center mb-8">
+<h4 class="text-lg font-bold font-headline text-on-surface">Próximos Pacientes</h4>
+<button class="text-primary text-xs font-bold hover:underline">Ver agenda completa</button>
+</div>
+<div class="space-y-4">
+<!-- Patient Row -->
+<div class="flex items-center justify-between p-4 bg-surface rounded-xl hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold font-headline">
+                                    09:00
+                                </div>
+<div>
+<p class="font-bold text-on-surface text-sm">João Silva</p>
+<p class="text-xs text-on-surface-variant">Limpeza e Profilaxia</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-full uppercase tracking-wider">Confirmado</span>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-high transition-colors text-slate-400">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Patient Row -->
+<div class="flex items-center justify-between p-4 bg-surface rounded-xl hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold font-headline">
+                                    10:30
+                                </div>
+<div>
+<p class="font-bold text-on-surface text-sm">Maria Oliveira</p>
+<p class="text-xs text-on-surface-variant">Canal Incisivo Superior</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded-full uppercase tracking-wider">Em Espera</span>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-high transition-colors text-slate-400">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Patient Row -->
+<div class="flex items-center justify-between p-4 bg-surface rounded-xl hover:bg-slate-50 transition-colors opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-slate-200 flex items-center justify-center text-slate-500 font-bold font-headline line-through">
+                                    11:15
+                                </div>
+<div>
+<p class="font-bold text-on-surface text-sm line-through">Pedro Santos</p>
+<p class="text-xs text-on-surface-variant">Avaliação Ortodôntica</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded-full uppercase tracking-wider">Cancelado</span>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container-high transition-colors text-slate-400">
+<span class="material-symbols-outlined text-lg">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Alerts & Budgets (4 cols) -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Stock Alerts -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-none">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-8 h-8 bg-error-container text-error rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+</div>
+<h4 class="text-sm font-bold font-headline text-on-surface">Alertas de Estoque</h4>
+</div>
+<div class="space-y-4">
+<div class="p-4 rounded-xl bg-error/5 border-l-4 border-error">
+<div class="flex justify-between items-start mb-1">
+<p class="text-xs font-bold text-error">Estoque Crítico</p>
+<span class="text-[10px] font-bold text-error opacity-70">Agora</span>
+</div>
+<p class="text-sm font-semibold text-on-surface">Luvas G: 10 unidades restantes</p>
+<button class="mt-3 text-[10px] font-bold text-error uppercase tracking-wider hover:underline">Fazer Pedido →</button>
+</div>
+<div class="p-4 rounded-xl bg-tertiary/5 border-l-4 border-tertiary">
+<div class="flex justify-between items-start mb-1">
+<p class="text-xs font-bold text-tertiary">Estoque Baixo</p>
+<span class="text-[10px] font-bold text-tertiary opacity-70">2d atrás</span>
+</div>
+<p class="text-sm font-semibold text-on-surface">Anestésico com Vaso: 15 frascos</p>
+</div>
+</div>
+</div>
+<!-- Pending Budgets -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-none">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-8 h-8 bg-secondary-container text-secondary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-xl">request_quote</span>
+</div>
+<h4 class="text-sm font-bold font-headline text-on-surface">Orçamentos Pendentes</h4>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-xl transition-colors group">
+<img alt="Paciente" class="w-10 h-10 rounded-full object-cover" data-alt="close up portrait of a middle aged woman smiling gently with a clean aesthetic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbES7KP2uUnlX_edtEzLn2FZYd6jiMjPF9NfPgg_GnSeVer60_kDgrfIX2Xo5GYuAYyruASzNJcBMku3uJjkvYGnGto3PwvpTWf0hR4p4c7z3SONXHpL8ZbGRe5Axl7YD-FTi3Y8X5F31uhEGH1ZxQqFFNfWSYJLqwxc1bLWXksHyJ5N1fyCb9nbp9APAUmQ4Yr5iKKoYEgTzc4C1qSxny2OTDYWJIwTDitvea70zlsHIMX2f-3xVulnbDj4Q3PReMYgLXsN0GeGD_"/>
+<div class="flex-1">
+<p class="text-xs font-bold text-on-surface">Ana Clara Meirelles</p>
+<p class="text-[10px] text-on-surface-variant font-medium">R$ 4.200,00 • Implante</p>
+</div>
+<button class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+<div class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-xl transition-colors group">
+<img alt="Paciente" class="w-10 h-10 rounded-full object-cover" data-alt="headshot of a smiling young man in a blue shirt with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5rI5tkUsEsbr73HzVUvjajgaCsqPuW_6TJTpJZTMZf7ALcO0A00sXslPf5mW-Pxt9B4I5HPBNvo79Mp41bsl9Wbopab1AuEdzF-4Nct52rT4i5F-rUZBHkf11WXB6V9H3yB_mYNpA-g8NWDXRdnUtly-rww_gHFmhKYyQSoCnUezlRQyFulm9GJFy6K_FYfVorI-k2rL64gZV_PVU0q9oBmxXz-FqfG1ANXdbsf6jyVvxyP5qaaEUVLqYZ6HI71AuGqtotqXMI1aE"/>
+<div class="flex-1">
+<p class="text-xs font-bold text-on-surface">Roberto Camargo</p>
+<p class="text-[10px] text-on-surface-variant font-medium">R$ 850,00 • Facetas</p>
+</div>
+<button class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+<div class="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-xl transition-colors group">
+<img alt="Paciente" class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a young woman with a friendly expression in a brightly lit environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWO5xXEYHe0Q9fErRZ-Bunqot_lDCq_CDLt9GcAaWnk-qHRUtDJeFAvwmwrtAQDu5h8nP-j_-tkW0Bu3ztrrLYH4GyoVZbl9xyj7T-hZmwGgVwWwr0A2e5mtFrV1yVI8eLn5m36MLypuApIwHMzuVWaOCXPG2sKKk72LgkpOXhtLU_p-jmXaQphM8_qdUng4ACRIPF92tm56kLJX4uelae8337b9coIq8BVPVC3GkkYQ3oqfjFnJHxw3jOHsi2tJu7GPgbcG1Oy7BF"/>
+<div class="flex-1">
+<p class="text-xs font-bold text-on-surface">Juliana Paes</p>
+<p class="text-[10px] text-on-surface-variant font-medium">R$ 12.400,00 • Ortodontia</p>
+</div>
+<button class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</div>
+<button class="w-full mt-6 py-3 border-2 border-dashed border-slate-200 text-slate-400 rounded-xl text-xs font-bold hover:border-primary hover:text-primary transition-all">
+                        Ver Todos os Orçamentos
+                    </button>
+</div>
+<!-- Quick Help Card -->
+<div class="relative rounded-xl overflow-hidden p-6 bg-primary text-on-primary">
+<div class="relative z-10">
+<h5 class="font-bold font-headline text-sm">Precisa de ajuda?</h5>
+<p class="text-[10px] opacity-80 mt-1 leading-relaxed">Acesse nosso guia rápido de faturamento ou fale com um consultor Lumina.</p>
+<button class="mt-4 px-4 py-2 bg-white/20 backdrop-blur-md rounded-lg text-[10px] font-bold uppercase tracking-wider hover:bg-white/30 transition-all">Central de Ajuda</button>
+</div>
+<div class="absolute -bottom-6 -right-6 opacity-20">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
