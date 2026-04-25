@@ -40,19 +40,103 @@ const appointmentSchema = z.object({
 
 type AppointmentFormValues = z.infer<typeof appointmentSchema>;
 
-const timeSlots = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00'];
+const timeSlots = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
 
 export default function CalendarPage() {
   const { profile, loading: authLoading } = useAuth();
-  const [activeModal, setActiveModal] = useState<'create' | 'edit' | 'delete' | null>(null);
+  const [activeModal, setActiveModal] = useState<'create' | 'edit' | 'delete' | 'export' | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<any>(null);
   const [events, setEvents] = useState<any[]>([]);
   const [patients, setPatients] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const [currentDate, setCurrentDate] = useState(new Date());
+
+  const todayStr = new Date().toISOString().split('T')[0];
+  const firstDayOfMonthStr = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().split('T')[0];
+  const [exportStartDate, setExportStartDate] = useState(firstDayOfMonthStr);
+  const [exportEndDate, setExportEndDate] = useState(todayStr);
 
   const form = useForm<AppointmentFormValues>({
     resolver: zodResolver(appointmentSchema),
   });
+
+  const watchData = form.watch('data');
+  const watchDuracao = form.watch('duracao');
+
+  const parseDuration = (dur: any) => {
+    if (!dur) return 60;
+    const str = String(dur).toLowerCase();
+    if (str.includes(':')) {
+      const parts = str.split(':').map(Number);
+      return (parts[0] * 60) + (parts[1] || 0);
+    }
+    const val = parseInt(str);
+    return isNaN(val) ? 60 : val;
+  };
+
+  const timeOptions = React.useMemo(() => {
+    if (!watchData) return [];
+    const options = [];
+    const durationMins = parseDuration(watchDuracao);
+    const dayEvents = events.filter(e => e.data === watchData && (activeModal === 'edit' ? e.id !== selectedEvent?.id : true));
+
+    const startHour = 8;
+    const endHour = 18;
+
+    for (let h = startHour; h <= endHour; h++) {
+      for (let m = 0; m < 60; m += 30) {
+        if (h === endHour && m > 0) continue; // max 18:00
+        
+        const timeStr = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        const timeMins = h * 60 + m;
+        const endTimeMins = timeMins + durationMins;
+
+        const isOccupied = dayEvents.some(e => {
+          const [eh, em] = e.horario.split(':').map(Number);
+          const eStartMins = eh * 60 + em;
+          const eDur = parseDuration(e.duracao);
+          const eEndMins = eStartMins + eDur;
+          
+          return (timeMins < eEndMins && endTimeMins > eStartMins);
+        });
+
+        options.push({ timeStr, isOccupied: isOccupied || endTimeMins > endHour * 60 });
+      }
+    }
+    return options;
+  }, [watchData, watchDuracao, events, activeModal, selectedEvent]);
+
+  React.useEffect(() => {
+    if (activeModal === 'create' && watchData && timeOptions.length > 0) {
+      const dayEvents = events.filter(e => e.data === watchData);
+      let suggestedTime = timeOptions.find(opt => !opt.isOccupied)?.timeStr;
+
+      if (dayEvents.length > 0) {
+        let maxEndMins = 0;
+        dayEvents.forEach(e => {
+          const [eh, em] = e.horario.split(':').map(Number);
+          const eDur = parseDuration(e.duracao);
+          const eEndMins = (eh * 60 + em) + eDur;
+          if (eEndMins > maxEndMins) maxEndMins = eEndMins;
+        });
+
+        // Encontrar o próximo horário livre a partir do fim da última consulta
+        const laterOpt = timeOptions.find(opt => {
+          const [oh, om] = opt.timeStr.split(':').map(Number);
+          const optMins = oh * 60 + om;
+          return optMins >= maxEndMins && !opt.isOccupied;
+        });
+
+        if (laterOpt) {
+          suggestedTime = laterOpt.timeStr;
+        }
+      }
+
+      if (suggestedTime) {
+        form.setValue('horario', suggestedTime);
+      }
+    }
+  }, [watchData, watchDuracao, activeModal, timeOptions, form, events]);
 
   const fetchAgenda = React.useCallback(async () => {
     if (!profile?.clinica_id) return;
@@ -75,7 +159,8 @@ export default function CalendarPage() {
       const { data: patientData } = await supabase
         .from('pacientes')
         .select('id, nome')
-        .eq('clinica_id', profile.clinica_id);
+        .eq('clinica_id', profile.clinica_id)
+        .order('nome');
       
       setPatients(patientData || []);
     } finally {
@@ -128,14 +213,28 @@ export default function CalendarPage() {
     setActiveModal(null);
   };
 
-  const handleExportAgenda = () => {
-    exportToCSV(events, 'agenda_clinica_odonto');
+  const handleConfirmExport = () => {
+    if (!exportStartDate || !exportEndDate) return;
+    const filteredEvents = events.filter(e => e.data >= exportStartDate && e.data <= exportEndDate);
+    exportToCSV(filteredEvents, `agenda_clinica_${exportStartDate}_a_${exportEndDate}`);
+    setActiveModal(null);
   };
 
+  const handlePreviousWeek = () => {
+    const newDate = new Date(currentDate);
+    newDate.setDate(newDate.getDate() - 7);
+    setCurrentDate(newDate);
+  };
 
-  const today = new Date();
-  const startOfWeek = new Date(today);
-  startOfWeek.setDate(today.getDate() - today.getDay() + 1); // Monday
+  const handleNextWeek = () => {
+    const newDate = new Date(currentDate);
+    newDate.setDate(newDate.getDate() + 7);
+    setCurrentDate(newDate);
+  };
+
+  const realToday = new Date();
+  const startOfWeek = new Date(currentDate);
+  startOfWeek.setDate(currentDate.getDate() - currentDate.getDay() + 1); // Monday
 
   const daysArr = [0, 1, 2, 3, 4].map((i) => {
     const d = new Date(startOfWeek);
@@ -143,10 +242,12 @@ export default function CalendarPage() {
     return {
       day: d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''),
       date: String(d.getDate()),
-      fullDate: d.toISOString().split('T')[0],
-      isToday: d.toDateString() === today.toDateString()
+      fullDate: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+      isToday: d.toDateString() === realToday.toDateString()
     };
   });
+
+  const currentWeekEvents = events.filter(e => daysArr.some(d => d.fullDate === e.data));
 
   if (authLoading || (loading && events.length === 0)) {
     return (
@@ -222,7 +323,14 @@ export default function CalendarPage() {
               <label className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant ml-1">Horário</label>
               <div className="relative">
                 <Clock className="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" size={16} />
-                <input type="time" {...form.register('horario')} className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-border rounded-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20 outline-none" />
+                <select {...form.register('horario')} className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-border rounded-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20 outline-none appearance-none">
+                  <option value="">Selecione...</option>
+                  {timeOptions.map(opt => (
+                    <option key={opt.timeStr} value={opt.timeStr} disabled={opt.isOccupied}>
+                      {opt.timeStr} {opt.isOccupied ? '(Ocupado)' : ''}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
           </div>
@@ -259,23 +367,71 @@ export default function CalendarPage() {
         </div>
       </Dialog>
 
+      <Dialog 
+        isOpen={activeModal === 'export'} 
+        onClose={() => setActiveModal(null)}
+        title="Exportar Agenda CSV"
+      >
+        <div className="space-y-6">
+          <p className="text-sm font-medium text-on-surface-variant">
+            Selecione o período que deseja exportar. Os dados serão gerados em um arquivo CSV para Excel.
+          </p>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant ml-1">Data Inicial</label>
+              <div className="relative">
+                <CalendarIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" size={16} />
+                <input 
+                  type="date" 
+                  value={exportStartDate}
+                  onChange={e => setExportStartDate(e.target.value)}
+                  className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-border rounded-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20 outline-none" 
+                />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <label className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant ml-1">Data Final</label>
+              <div className="relative">
+                <CalendarIcon className="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" size={16} />
+                <input 
+                  type="date" 
+                  value={exportEndDate}
+                  onChange={e => setExportEndDate(e.target.value)}
+                  className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-border rounded-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20 outline-none" 
+                />
+              </div>
+            </div>
+          </div>
+          <div className="flex justify-end gap-3 pt-4">
+            <button type="button" onClick={() => setActiveModal(null)} className="px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest text-on-surface-variant hover:bg-slate-100 transition-colors">Cancelar</button>
+            <button 
+              onClick={handleConfirmExport} 
+              disabled={!exportStartDate || !exportEndDate}
+              className="bg-primary text-white px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest shadow-lg shadow-primary/20 hover:bg-blue-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Exportar
+            </button>
+          </div>
+        </div>
+      </Dialog>
+
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <p className="text-[11px] font-bold text-primary tracking-[0.2em] uppercase mb-2">Agenda Semanal</p>
           <div className="flex items-center gap-4">
             <h1 className="text-3xl md:text-5xl font-black text-on-surface tracking-tighter capitalize py-1">
-              {daysArr[0].date} – {daysArr[4].date} {today.toLocaleDateString('pt-BR', { month: 'long' })}
+              {daysArr[0].date} – {daysArr[4].date} {currentDate.toLocaleDateString('pt-BR', { month: 'long' })}
             </h1>
             <div className="flex items-center gap-1">
-              <button className="p-2 hover:bg-card border border-transparent hover:border-border rounded-xl transition-all"><ChevronLeft size={20} /></button>
-              <button className="p-2 hover:bg-card border border-transparent hover:border-border rounded-xl transition-all"><ChevronRight size={20} /></button>
+              <button onClick={handlePreviousWeek} className="p-2 hover:bg-card border border-transparent hover:border-border rounded-xl transition-all"><ChevronLeft size={20} /></button>
+              <button onClick={handleNextWeek} className="p-2 hover:bg-card border border-transparent hover:border-border rounded-xl transition-all"><ChevronRight size={20} /></button>
             </div>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
           <button 
-            onClick={handleExportAgenda}
+            onClick={() => setActiveModal('export')}
             title="Exportar Agenda CSV"
             className="p-3 bg-card border border-border rounded-2xl text-on-surface-variant hover:text-primary transition-all"
           >
@@ -303,11 +459,10 @@ export default function CalendarPage() {
         {/* Calendar Grid */}
         <div className="lg:col-span-9 bg-card rounded-2xl border border-border shadow-sm overflow-hidden flex flex-col">
           {/* Days Header */}
-          <div className="grid grid-cols-[80px_repeat(5,1fr)] border-b border-border bg-slate-50">
-            <div className="h-24" />
+          <div className="grid grid-cols-5 border-b border-border bg-slate-50">
             {daysArr.map((d) => (
               <div key={d.fullDate} className={cn(
-                "h-24 flex flex-col items-center justify-center gap-2 border-l border-border transition-colors",
+                "h-24 flex flex-col items-center justify-center gap-2 border-l first:border-l-0 border-border transition-colors",
                 d.isToday && "bg-primary/5"
               )}>
                 <span className={cn(
@@ -323,95 +478,90 @@ export default function CalendarPage() {
             ))}
           </div>
 
-          {/* Time Slots & Events */}
-          <div className="flex-1 relative bg-card/50 overflow-y-auto max-h-[800px] scrollbar-hide">
-            {timeSlots.map((time) => (
-              <div key={time} className="grid grid-cols-[80px_repeat(5,1fr)] h-32 border-b border-border/50">
-                <div className="flex items-start justify-center pt-6">
-                  <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">{time}</span>
-                </div>
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <div key={i} className="border-l border-border/50 relative" />
-                ))}
-              </div>
-            ))}
+          {/* Daily Columns & Events */}
+          <div className="flex-1 bg-card/50 overflow-y-auto max-h-[800px] scrollbar-hide">
+            <div className="grid grid-cols-5 min-h-full">
+              {daysArr.map((d) => {
+                const dayEvents = currentWeekEvents
+                  .filter(e => e.data === d.fullDate)
+                  .sort((a, b) => a.horario.localeCompare(b.horario));
 
-            {/* Render Events */}
-            {events.map((event) => {
-              const dayIndex = daysArr.findIndex(d => d.fullDate === event.data);
-              if (dayIndex === -1) return null;
-              
-              const hourStr = event.horario.substring(0, 5);
-              const timeIndex = timeSlots.findIndex(t => t === hourStr);
-              if (timeIndex === -1) return null;
-
-              const durationHours = parseInt(event.duracao) / 60 || 1;
-              const top = timeIndex * 128 + 12; 
-              const height = durationHours * 128 - 24;
-
-              return (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  key={event.id}
-                  style={{ 
-                    position: 'absolute', 
-                    top: `${top}px`, 
-                    left: `calc(80px + ${dayIndex * (100 / 5)}%)`, 
-                    width: `calc(${100 / 5}%)`,
-                    height: `${height}px`
-                  }}
-                  className="p-2"
-                >
-                  <div className={cn(
-                    "h-full w-full rounded-2xl border p-4 flex flex-col justify-between shadow-lg transition-all cursor-pointer group whitespace-nowrap overflow-hidden backdrop-blur-md hover:scale-[1.02]",
-                    event.tipo_consulta === 'Consulta' ? "bg-blue-500/10 border-blue-200 text-blue-700" : 
-                    event.tipo_consulta === 'Cirurgia' ? "bg-amber-500/10 border-amber-200 text-amber-700" :
-                    "bg-emerald-500/10 border-emerald-200 text-emerald-700"
-                  )}>
-                    <div className="overflow-hidden">
-                      <div className="flex justify-between items-start mb-2 overflow-hidden">
-                        <span className="text-[9px] font-black uppercase tracking-[0.2em] opacity-80 truncate">{event.tipo_consulta}</span>
-                        <div className="w-1.5 h-1.5 rounded-full bg-current shadow-[0_0_8px_currentColor]" />
+                return (
+                  <div key={d.fullDate} className="border-l first:border-l-0 border-border/50 p-3 flex flex-col gap-3 min-h-[500px]">
+                    {dayEvents.length === 0 ? (
+                      <div className="flex-1 flex items-center justify-center">
+                        <p className="text-[10px] font-bold text-on-surface-variant/50 uppercase tracking-widest text-center">Livre</p>
                       </div>
-                      <p className="text-sm font-black leading-none truncate mb-1">{event.pacientes?.nome}</p>
-                      {event.notas && <p className="text-[10px] opacity-70 truncate font-medium">{event.notas}</p>}
-                    </div>
+                    ) : (
+                      dayEvents.map(event => (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          key={event.id}
+                          className={cn(
+                            "w-full rounded-2xl border p-4 flex flex-col shadow-lg transition-all cursor-pointer group relative overflow-hidden backdrop-blur-md hover:scale-[1.02]",
+                            event.tipo_consulta === 'Consulta' ? "bg-blue-500/10 border-blue-200 text-blue-700" : 
+                            event.tipo_consulta === 'Cirurgia' ? "bg-amber-500/10 border-amber-200 text-amber-700" :
+                            "bg-emerald-500/10 border-emerald-200 text-emerald-700"
+                          )}
+                        >
+                          <div className="flex flex-col gap-1.5">
+                            <div className="flex flex-col items-start gap-1 w-full mb-1">
+                              <span className="text-[10px] font-black uppercase tracking-[0.2em] opacity-80 break-words leading-tight">{event.tipo_consulta}</span>
+                              <span className="text-[11px] font-black opacity-90 px-2 py-0.5 rounded-md bg-white/50">{event.horario.substring(0, 5)}</span>
+                            </div>
+                            <p className="text-base font-black leading-tight mt-1" title={event.pacientes?.nome || 'Sem paciente'}>
+                              {event.pacientes?.nome || 'Sem paciente'}
+                            </p>
+                            {event.notas && <p className="text-[11px] opacity-70 font-medium leading-relaxed mt-1">{event.notas}</p>}
+                            
+                            <div className="flex items-center gap-2 mt-2">
+                              <span className="text-[10px] font-bold opacity-60 flex items-center gap-1">
+                                <Clock size={10} /> {event.duracao}
+                              </span>
+                            </div>
+                          </div>
 
-                    <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedEvent(event);
-                          form.reset({
-                            paciente_id: event.paciente_id,
-                            tipo_consulta: event.tipo_consulta,
-                            data: event.data,
-                            horario: event.horario.substring(0, 5),
-                            duracao: event.duracao,
-                            notas: event.notas || '',
-                          });
-                          setActiveModal('edit');
-                        }}
-                        className="p-1.5 rounded-lg bg-white/20 hover:bg-white/40 border border-white/10 transition-all"
-                      >
-                        <Edit2 size={12} />
-                      </button>
-                      <button 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedEvent(event);
-                          setActiveModal('delete');
-                        }}
-                        className="p-1.5 rounded-lg bg-white/20 hover:bg-rose-500/40 border border-white/10 transition-all"
-                      >
-                        <Trash2 size={12} />
-                      </button>
-                    </div>
+                          {/* Hover Actions */}
+                          <div className="absolute top-2 right-2 flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-white/80 backdrop-blur-md p-1.5 rounded-xl shadow-sm border border-white/50">
+                            <button 
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedEvent(event);
+                                form.reset({
+                                  paciente_id: event.paciente_id,
+                                  tipo_consulta: event.tipo_consulta,
+                                  data: event.data,
+                                  horario: event.horario.substring(0, 5),
+                                  duracao: event.duracao,
+                                  notas: event.notas || '',
+                                });
+                                setActiveModal('edit');
+                              }}
+                              className="p-1.5 rounded-lg hover:bg-black/5 transition-all text-current"
+                              title="Editar"
+                            >
+                              <Edit2 size={12} />
+                            </button>
+                            <button 
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedEvent(event);
+                                setActiveModal('delete');
+                              }}
+                              className="p-1.5 rounded-lg hover:bg-rose-500/10 transition-all text-current hover:text-rose-700"
+                              title="Cancelar"
+                            >
+                              <Trash2 size={12} />
+                            </button>
+                          </div>
+                        </motion.div>
+                      ))
+                    )}
                   </div>
-                </motion.div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -427,7 +577,7 @@ export default function CalendarPage() {
                   <span className="text-sm font-bold text-on-surface">Consulta</span>
                 </div>
                 <span className="text-[10px] font-bold text-on-surface-variant">
-                  {events.filter(e => e.tipo_consulta === 'Consulta').length}
+                  {currentWeekEvents.filter(e => e.tipo_consulta === 'Consulta').length}
                 </span>
               </div>
               <div className="flex items-center justify-between group cursor-pointer">
@@ -436,7 +586,7 @@ export default function CalendarPage() {
                   <span className="text-sm font-bold text-on-surface">Cirurgia</span>
                 </div>
                 <span className="text-[10px] font-bold text-on-surface-variant">
-                   {events.filter(e => e.tipo_consulta === 'Cirurgia').length}
+                   {currentWeekEvents.filter(e => e.tipo_consulta === 'Cirurgia').length}
                 </span>
               </div>
               <div className="flex items-center justify-between group cursor-pointer">
@@ -445,7 +595,7 @@ export default function CalendarPage() {
                   <span className="text-sm font-bold text-on-surface">Limpeza</span>
                 </div>
                 <span className="text-[10px] font-bold text-on-surface-variant">
-                   {events.filter(e => e.tipo_consulta === 'Limpeza').length}
+                   {currentWeekEvents.filter(e => e.tipo_consulta === 'Limpeza').length}
                 </span>
               </div>
             </div>
@@ -457,10 +607,10 @@ export default function CalendarPage() {
             <div className="relative z-10">
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/70 mb-4">Agenda Semanal</p>
               <div className="flex items-baseline gap-2 mb-6">
-                <span className="text-5xl font-black italic tracking-tighter">{events.length}</span>
+                <span className="text-5xl font-black italic tracking-tighter">{currentWeekEvents.length}</span>
                 <span className="text-white/60 text-xs font-bold uppercase tracking-widest">Slots Ocupados</span>
               </div>
-              <p className="text-[11px] font-medium text-white/60 mt-6 leading-relaxed">Você tem {events.length} atendimentos marcados para esta semana na clínica.</p>
+              <p className="text-[11px] font-medium text-white/60 mt-6 leading-relaxed">Você tem {currentWeekEvents.length} atendimentos marcados para esta semana na clínica.</p>
             </div>
           </div>
 
