@@ -41,6 +41,7 @@ const patientSchema = z.object({
   data_nascimento: z.string().min(10, 'Data de nascimento obrigatória'),
   tipo_sanguineo: z.string().min(1, 'Selecione o tipo sanguíneo'),
   endereco: z.string().min(5, 'Endereço muito curto'),
+  alerta_saude: z.string().optional(),
 });
 
 const timelineSchema = z.object({
@@ -59,6 +60,9 @@ export default function PatientsPage() {
   const [patients, setPatients] = useState<any[]>([]);
   const [selectedPatientId, setSelectedPatientId] = useState<string | null>(null);
   const [timeline, setTimeline] = useState<any[]>([]);
+  const [fotos, setFotos] = useState<any[]>([]);
+  const [uploadingFoto, setUploadingFoto] = useState(false);
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -83,6 +87,37 @@ export default function PatientsPage() {
     const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
     
     return `${years} anos e ${days} dias`;
+  };
+
+  const getTimeElapsed = (dateString: string) => {
+    if (!dateString) return "N/A";
+    const past = new Date(dateString);
+    const now = new Date();
+    
+    let years = now.getFullYear() - past.getFullYear();
+    let months = now.getMonth() - past.getMonth();
+    
+    if (months < 0 || (months === 0 && now.getDate() < past.getDate())) {
+      years--;
+      months += 12;
+    }
+    
+    if (years > 0) {
+      return years === 1 ? 'Há 1 ano' : `Há ${years} anos`;
+    }
+    
+    if (months > 0) {
+      return months === 1 ? 'Há 1 mês' : `Há ${months} meses`;
+    }
+    
+    const diffTime = Math.abs(now.getTime() - past.getTime());
+    const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    
+    if (days > 0) {
+      return days === 1 ? 'Há 1 dia' : `Há ${days} dias`;
+    }
+    
+    return 'Hoje';
   };
 
   const applyPhoneMask = (value: string) => {
@@ -129,6 +164,78 @@ export default function PatientsPage() {
     else setTimeline(data || []);
   }, []);
 
+  const fetchFotos = React.useCallback(async (patientId: string) => {
+    const { data, error } = await supabase
+      .from('paciente_fotos')
+      .select('*')
+      .eq('paciente_id', patientId)
+      .order('created_at', { ascending: true });
+
+    if (error) console.error('Error fetching photos:', error);
+    else setFotos(data || []);
+  }, []);
+
+  const handleUploadFoto = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    try {
+      if (!event.target.files || event.target.files.length === 0 || !selectedPatientId) return;
+      const file = event.target.files[0];
+      setUploadingFoto(true);
+
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${selectedPatientId}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+      const filePath = `${fileName}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('fotos_pacientes')
+        .upload(filePath, file);
+
+      if (uploadError) throw uploadError;
+
+      const { data: { publicUrl } } = supabase.storage
+        .from('fotos_pacientes')
+        .getPublicUrl(filePath);
+
+      const { error: dbError } = await supabase
+        .from('paciente_fotos')
+        .insert([{
+          paciente_id: selectedPatientId,
+          url: publicUrl,
+          file_path: filePath
+        }]);
+
+      if (dbError) throw dbError;
+
+      fetchFotos(selectedPatientId);
+    } catch (error: any) {
+      alert('Erro ao fazer upload da foto: ' + error.message);
+    } finally {
+      setUploadingFoto(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleDeleteFoto = async (fotoId: string, filePath: string) => {
+    if (!window.confirm('Tem certeza que deseja excluir esta foto?')) return;
+    try {
+      const { error: dbError } = await supabase
+        .from('paciente_fotos')
+        .delete()
+        .eq('id', fotoId);
+        
+      if (dbError) throw dbError;
+
+      if (filePath) {
+        await supabase.storage
+          .from('fotos_pacientes')
+          .remove([filePath]);
+      }
+
+      if (selectedPatientId) fetchFotos(selectedPatientId);
+    } catch (error: any) {
+      alert('Erro ao excluir a foto: ' + error.message);
+    }
+  };
+
   React.useEffect(() => {
     if (!authLoading && profile?.clinica_id) {
       fetchPatients();
@@ -138,8 +245,9 @@ export default function PatientsPage() {
   React.useEffect(() => {
     if (selectedPatientId) {
       fetchTimeline(selectedPatientId);
+      fetchFotos(selectedPatientId);
     }
-  }, [selectedPatientId, fetchTimeline]);
+  }, [selectedPatientId, fetchTimeline, fetchFotos]);
 
   const filteredPatients = patients.filter(p => 
     p.nome.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -161,6 +269,7 @@ export default function PatientsPage() {
         data_nascimento: selectedPatient.data_nascimento || '',
         tipo_sanguineo: selectedPatient.tipo_sanguineo || '',
         endereco: selectedPatient.endereco || '',
+        alerta_saude: selectedPatient.alerta_saude || '',
       });
     }
   }, [selectedPatient, patientForm]);
@@ -278,7 +387,7 @@ export default function PatientsPage() {
               </button>
               <button 
                 onClick={() => {
-                  patientForm.reset({ nome: '', email: '', telefone: '', data_nascimento: '', tipo_sanguineo: '', endereco: '' });
+                  patientForm.reset({ nome: '', email: '', telefone: '', data_nascimento: '', tipo_sanguineo: '', endereco: '', alerta_saude: '' });
                   setActiveModal('create');
                 }}
                 className="p-3 bg-primary/10 text-primary rounded-2xl hover:bg-primary/20 transition-all border border-primary/20"
@@ -344,79 +453,99 @@ export default function PatientsPage() {
         {selectedPatient ? (
           <div className="max-w-6xl mx-auto space-y-8">
             {/* 1. Header & Actions - Linear & Professional */}
-            <div className="bg-white border border-border rounded-xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-6">
-                <div className="relative h-20 w-20 shrink-0">
-                  <div className="h-full w-full rounded-2xl overflow-hidden border border-border bg-slate-100">
-                    <ZoomableImage 
-                      src={`https://picsum.photos/seed/${selectedPatient.id}/200`} 
-                      alt={selectedPatient.nome} 
-                      fill
-                      className="object-cover"
-                      referrerPolicy="no-referrer"
-                    />
+            <div className="bg-white border border-border rounded-xl p-6 shadow-sm flex flex-col gap-6">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="flex items-center gap-6">
+                  <div className="relative h-20 w-20 shrink-0">
+                    <div className="h-full w-full rounded-2xl overflow-hidden border border-border bg-slate-100">
+                      <ZoomableImage 
+                        src={`https://picsum.photos/seed/${selectedPatient.id}/200`} 
+                        alt={selectedPatient.nome} 
+                        fill
+                        className="object-cover"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+                    <div className="absolute -bottom-1 -right-1 bg-emerald-500 h-6 w-6 rounded-full border-2 border-white flex items-center justify-center text-white">
+                      <CheckCircle2 size={12} />
+                    </div>
                   </div>
-                  <div className="absolute -bottom-1 -right-1 bg-emerald-500 h-6 w-6 rounded-full border-2 border-white flex items-center justify-center text-white">
-                    <CheckCircle2 size={12} />
+                  <div className="flex flex-col gap-3">
+                    <div className="flex flex-col items-start gap-1.5">
+                      <h1 className="text-2xl font-black text-on-surface tracking-tight leading-none">{selectedPatient.nome}</h1>
+                      <span className="bg-emerald-50 text-emerald-600 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border border-emerald-100 w-fit">Prontuário Ativo</span>
+                    </div>
+                    <div className="flex flex-col items-start gap-0.5 text-on-surface-variant text-sm font-medium">
+                      <span className="font-mono text-xs opacity-70">
+                        Cliente desde {new Date(selectedPatient.created_at).toLocaleDateString('pt-BR').replace(/\//g, '-')}
+                      </span>
+                      <span className="text-xs">{getTimeElapsed(selectedPatient.created_at)}</span>
+                    </div>
                   </div>
                 </div>
-                <div className="space-y-1">
-                  <div className="flex items-center gap-3">
-                    <h1 className="text-2xl font-black text-on-surface tracking-tight">{selectedPatient.nome}</h1>
-                    <span className="bg-emerald-50 text-emerald-600 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border border-emerald-100">Prontuário Ativo</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-on-surface-variant text-sm font-medium">
-                    <span className="font-mono text-xs opacity-50">ID: {selectedPatient.id}</span>
-                    <span className="h-1 w-1 rounded-full bg-border" />
-                    <span>Cadastro em {new Date(selectedPatient.created_at).toLocaleDateString('pt-BR')}</span>
-                  </div>
+
+                <div className="flex gap-2">
+                  <button 
+                    onClick={() => setActiveModal('edit')}
+                    className="flex items-center gap-2 bg-white text-on-surface border border-border px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-slate-50 transition-all border-b-2 active:translate-y-px active:border-b-0"
+                  >
+                    <Edit2 size={14} className="text-primary" />
+                    Editar Perfil
+                  </button>
+                  <button 
+                    onClick={() => setActiveModal('delete')}
+                    className="flex items-center gap-2 bg-rose-50 text-rose-600 border border-rose-100 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-rose-100 transition-all border-b-2 border-b-rose-200 active:translate-y-px active:border-b-0"
+                  >
+                    <Trash2 size={14} />
+                    Excluir
+                  </button>
                 </div>
               </div>
 
-              <div className="flex gap-2">
-                <button 
-                  onClick={() => setActiveModal('edit')}
-                  className="flex items-center gap-2 bg-white text-on-surface border border-border px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-slate-50 transition-all border-b-2 active:translate-y-px active:border-b-0"
-                >
-                  <Edit2 size={14} className="text-primary" />
-                  Editar Perfil
-                </button>
-                <button 
-                  onClick={() => setActiveModal('delete')}
-                  className="flex items-center gap-2 bg-rose-50 text-rose-600 border border-rose-100 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-rose-100 transition-all border-b-2 border-b-rose-200 active:translate-y-px active:border-b-0"
-                >
-                  <Trash2 size={14} />
-                  Excluir
-                </button>
+              {/* Patient Information */}
+              <div className="pt-6 border-t border-border space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block">Idade</span>
+                    <p className="text-sm font-black text-on-surface">{calculateAgeDetail(selectedPatient.data_nascimento)}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block">Tipo Sanguíneo</span>
+                    <p className="text-sm font-black text-primary">{selectedPatient.tipo_sanguineo}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block">Última Visita</span>
+                    <p className="text-sm font-black text-on-surface">
+                      {selectedPatient.ultima_visita ? new Date(selectedPatient.ultima_visita).toLocaleDateString('pt-BR') : 'Sem histórico'}
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-dashed border-border/50">
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block">Telefone</span>
+                    <p className="text-sm font-black text-on-surface">{selectedPatient.telefone}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block">E-mail</span>
+                    <p className="text-sm font-black text-on-surface truncate" title={selectedPatient.email}>{selectedPatient.email || 'Não informado'}</p>
+                  </div>
+                  {selectedPatient.alerta_saude && (
+                    <div className="space-y-1 col-span-1 sm:col-span-2 pt-2 border-t border-dashed border-border/50 text-rose-600">
+                      <span className="text-[10px] font-black uppercase tracking-widest block flex items-center gap-1">
+                        <AlertTriangle size={12} />
+                        Alerta de Saúde
+                      </span>
+                      <p className="text-sm font-bold">{selectedPatient.alerta_saude}</p>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* 2. Quick Summary Bar - Objective Info */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="bg-white border border-border rounded-xl p-4 shadow-sm">
-                <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block mb-1">Idade Precisa</span>
-                <p className="text-lg font-black text-on-surface">{calculateAgeDetail(selectedPatient.data_nascimento)}</p>
-              </div>
-              <div className="bg-white border border-border rounded-xl p-4 shadow-sm">
-                <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block mb-1">Tipo Sanguíneo</span>
-                <p className="text-lg font-black text-primary">{selectedPatient.tipo_sanguineo}</p>
-              </div>
-              <div className="bg-white border border-border rounded-xl p-4 shadow-sm">
-                <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block mb-1">Contato Principal</span>
-                <p className="text-lg font-black text-on-surface">{selectedPatient.telefone}</p>
-              </div>
-              <div className="bg-white border border-border rounded-xl p-4 shadow-sm">
-                <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest block mb-1">Última Visita</span>
-                <p className="text-lg font-black text-on-surface">
-                  {selectedPatient.ultima_visita ? new Date(selectedPatient.ultima_visita).toLocaleDateString('pt-BR') : 'Sem histórico'}
-                </p>
-              </div>
-            </div>
+            {/* 2. Quick Summary Bar - Removed */}
 
-            {/* 3. Main Split View - Data vs Clinical Record */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              {/* Left Column - Clinical Timeline (Main) */}
-              <div className="lg:col-span-2 space-y-6">
+            {/* 3. Clinical Record */}
+            <div className="space-y-6">
                 <div className="bg-white border border-border rounded-xl shadow-sm overflow-hidden">
                   <div className="bg-slate-50 px-6 py-4 border-b border-border flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -472,46 +601,6 @@ export default function PatientsPage() {
                 </div>
               </div>
 
-              {/* Right Column - Secondary Info */}
-              <div className="space-y-6">
-                {/* Contact Data Card */}
-                <div className="bg-white border border-border rounded-xl shadow-sm overflow-hidden">
-                  <div className="bg-slate-50 px-6 py-4 border-b border-border">
-                    <h3 className="text-sm font-black uppercase tracking-widest text-on-surface">Endereço e Social</h3>
-                  </div>
-                  <div className="p-6 space-y-5">
-                    <div className="space-y-1">
-                      <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">E-mail</span>
-                      <p className="text-sm font-bold text-on-surface">{selectedPatient.email}</p>
-                    </div>
-                    <div className="space-y-1">
-                      <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Endereço Completo</span>
-                      <p className="text-sm font-bold text-on-surface leading-tight">{selectedPatient.endereco}</p>
-                    </div>
-                    <div className="pt-4 border-t border-dashed border-border">
-                      <Link href="/agenda" className="flex items-center justify-between w-full text-left group">
-                        <div className="space-y-0.5">
-                          <span className="text-[10px] font-black text-primary uppercase tracking-widest">Agendamento</span>
-                          <p className="text-sm font-black text-on-surface">Marcar Retorno</p>
-                        </div>
-                        <ArrowRight size={16} className="text-primary-variant opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Health Alerts Card */}
-                <div className="bg-rose-50 border border-rose-100 rounded-xl p-6 space-y-3">
-                  <div className="flex items-center gap-2 text-rose-600">
-                    <AlertTriangle size={18} />
-                    <h3 className="text-xs font-black uppercase tracking-widest">Alertas de Saúde</h3>
-                  </div>
-                  <p className="text-xs font-bold text-rose-800/70 leading-relaxed">
-                    Sensibilidade à Penicilina e Epinefrina detectada. Requer monitoramento contínuo em procedimentos invasivos.
-                  </p>
-                </div>
-              </div>
-            </div>
 
             {/* 4. Photo Gallery - Moved to the end */}
             <div className="bg-white border border-border rounded-xl shadow-sm overflow-hidden">
@@ -520,24 +609,45 @@ export default function PatientsPage() {
                   <Sparkles className="text-primary" size={18} />
                   <h3 className="text-sm font-black uppercase tracking-widest text-on-surface">Galeria de Evolução Clínica</h3>
                 </div>
-                <button className="text-[10px] font-black uppercase tracking-widest bg-white border border-border px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors">
-                  Adicionar Fotos
+                <input 
+                  type="file" 
+                  ref={fileInputRef} 
+                  className="hidden" 
+                  accept="image/*" 
+                  onChange={handleUploadFoto} 
+                />
+                <button 
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploadingFoto}
+                  className="text-[10px] font-black uppercase tracking-widest bg-white border border-border px-3 py-1.5 rounded-lg hover:bg-slate-50 transition-colors disabled:opacity-50 flex items-center gap-2"
+                >
+                  {uploadingFoto ? 'Enviando...' : 'Adicionar Fotos'}
                 </button>
               </div>
               <div className="p-8">
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                  <div className="aspect-square rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer border border-border">
-                    <ZoomableImage src="https://picsum.photos/seed/ev1/300" alt="Evolução" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                  </div>
-                  <div className="aspect-square rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer border border-border">
-                    <ZoomableImage src="https://picsum.photos/seed/ev2/300" alt="Evolução" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                  </div>
-                  <div className="aspect-square rounded-xl overflow-hidden bg-slate-100 relative group cursor-pointer border border-border">
-                    <ZoomableImage src="https://picsum.photos/seed/ev3/300" alt="Evolução" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
-                  </div>
-                  <button className="aspect-square rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center gap-2 hover:bg-slate-50 hover:border-primary transition-all group">
+                  {fotos.map((foto) => (
+                    <div key={foto.id} className="aspect-square rounded-xl overflow-hidden bg-slate-100 relative group border border-border">
+                      <ZoomableImage src={foto.url} alt="Evolução Clínica" fill className="object-cover group-hover:scale-110 transition-transform duration-500 cursor-pointer" />
+                      <button 
+                        onClick={(e) => { e.stopPropagation(); handleDeleteFoto(foto.id, foto.file_path); }}
+                        className="absolute top-2 right-2 p-1.5 bg-rose-500 text-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity shadow-sm hover:bg-rose-600 z-10"
+                        title="Excluir Foto"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  ))}
+                  
+                  <button 
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={uploadingFoto}
+                    className="aspect-square rounded-xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center gap-2 hover:bg-slate-50 hover:border-primary transition-all group disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
                     <Plus className="text-slate-300 group-hover:text-primary transition-colors" size={24} />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-slate-400 group-hover:text-primary transition-colors">Anexar</span>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-slate-400 group-hover:text-primary transition-colors">
+                      {uploadingFoto ? 'Aguarde...' : 'Anexar'}
+                    </span>
                   </button>
                 </div>
               </div>
@@ -606,6 +716,11 @@ export default function PatientsPage() {
             <label className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant ml-1">Endereço</label>
             <input {...patientForm.register('endereco')} className="w-full px-4 py-3 bg-slate-50 border border-border rounded-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20 outline-none" placeholder="Rua, Número, Bairro, Cidade" />
             {patientForm.formState.errors.endereco && <p className="text-[10px] text-rose-500 font-bold ml-1">{patientForm.formState.errors.endereco.message}</p>}
+          </div>
+          <div className="space-y-2">
+            <label className="text-[10px] font-black uppercase tracking-widest text-rose-500 ml-1">Alerta de Saúde (Opcional)</label>
+            <textarea {...patientForm.register('alerta_saude')} className="w-full px-4 py-3 bg-slate-50 border border-rose-100 rounded-xl font-bold text-rose-600 focus:ring-2 focus:ring-rose-500/20 outline-none min-h-[80px] resize-none" placeholder="Condições médicas, alergias, medicações de uso contínuo..." />
+            {patientForm.formState.errors.alerta_saude && <p className="text-[10px] text-rose-500 font-bold ml-1">{patientForm.formState.errors.alerta_saude.message}</p>}
           </div>
           <div className="flex justify-end gap-3 pt-4">
             <button type="button" onClick={() => setActiveModal(null)} className="px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest text-on-surface-variant hover:bg-slate-100 transition-colors">Cancelar</button>
